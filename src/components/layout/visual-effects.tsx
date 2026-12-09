@@ -1,0 +1,55 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+
+function OrbitRing({ className, delay, duration }: { className?: string; delay: number; duration: number }) {
+  return (
+    <motion.div
+      animate={{ rotate: [0, 360] }}
+      transition={{ duration, repeat: Infinity, ease: "linear" }}
+      className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#0D9488]/40 ${className}`}
+      style={{ animationDelay: `${delay}s` }}
+    />
+  );
+}
+
+function Particle({ x, y, size, color, delay }: { x: string; y: string; size: string; color: string; delay: number }) {
+  return (
+    <motion.div
+      className={`absolute rounded-full bg-${color}/60 blur-md ${size} animate-pulse-glow`}
+      style={{
+        left: x,
+        top: y,
+        animationDelay: `${delay}s`,
+      }}
+    />
+  );
+}
+
+export function VisualEffects() {
+  return (
+    <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+      {/* 3D Perspective Grid Background */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,var(--tw-gradient-stops))] from-[#0D9488]/5 via-transparent to-transparent dark:from-[#0D9488]/10" />
+      <div
+        className="absolute inset-0 -z-10 bg-[conic-gradient(from_180deg_at_50%_50%,transparent_0%,rgba(13,148,136,0.06)_25%,transparent_50%,rgba(245,158,11,0.06)_75%,transparent_100%)] animate-rotate-grid"
+        style={{ backgroundSize: "200% 200%" }}
+      />
+
+      {/* Rotating Orbital Rings */}
+      <OrbitRing className="w-[700px] h-[700px] border-t-[#0F766E]/50 border-r-transparent" delay={0} duration={45} />
+      <OrbitRing className="w-[520px] h-[520px] border-l-[#F59E0B]/50 border-b-transparent" delay={8} duration={38} />
+      <OrbitRing className="w-[340px] h-[340px] border-[#0D9488]/40" delay={15} duration={32} />
+
+      {/* Glowing Particles */}
+      <Particle x="10%" y="20%" size="w-10 h-10" color="accent" delay={0} />
+      <Particle x="80%" y="30%" size="w-8 h-8" color="highlight" delay={2} />
+      <Particle x="20%" y="70%" size="w-12 h-12" color="primary" delay={4} />
+      <Particle x="90%" y="75%" size="w-9 h-9" color="accent" delay={6} />
+      <Particle x="50%" y="10%" size="w-7 h-7" color="highlight" delay={8} />
+      <Particle x="10%" y="85%" size="w-6 h-6" color="primary" delay={10} />
+      <Particle x="85%" y="15%" size="w-11 h-11" color="highlight" delay={12} />
+    </div>
+  );
+}
