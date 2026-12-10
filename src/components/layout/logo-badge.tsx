@@ -1,12 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 
 export function LogoBadge({ className = "", size = 44 }: { className?: string; size?: number }) {
   return (
-    <Link
-      href="/"
+    <span
       aria-label="Saarthi Calling — Home"
       className={`flex items-center justify-center rounded-full overflow-hidden shrink-0 shadow-md shadow-sky-900/10 ${className}`}
     >
@@ -18,7 +16,7 @@ export function LogoBadge({ className = "", size = 44 }: { className?: string; s
         priority
         className="rounded-full object-contain"
       />
-    </Link>
+    </span>
   );
 }
 

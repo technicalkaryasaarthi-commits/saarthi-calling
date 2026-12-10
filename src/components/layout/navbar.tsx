@@ -27,7 +27,7 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-300/80 bg-white/95 backdrop-blur-xl shadow-sm dark:border-[#2B4C73] dark:bg-[#0B192C]/95">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-slate-300/80 bg-white/95 backdrop-blur-xl shadow-sm dark:border-[#2B4C73] dark:bg-[#0B192C]/95">
       <div className="flex w-full items-center justify-between gap-6 px-4 py-3 sm:px-8 lg:px-12 xl:gap-10 xl:px-16">
         <Link href="/" className="flex min-w-0 items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
           <LogoBadge size={40} />

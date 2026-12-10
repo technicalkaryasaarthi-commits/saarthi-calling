@@ -5,7 +5,7 @@ import { Navbar } from "./navbar";
 import { Footer } from "./footer";
 
 /**
- * Global public shell: ONE sticky Header + ONE Footer shared by every
+ * Global public shell: ONE fixed Header + ONE Footer shared by every
  * public route (Home, Features, Pricing, Demo, Contact, Login,
  * Forgot Password, About, Privacy, Terms). The header is sticky
  * (top-0, z-50) so it stays visible while scrolling in both
@@ -25,6 +25,8 @@ export function PublicChrome({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Navbar />
+      {/* Navbar + Footer render on every public route, including Login / Sign In / Start Free */}
+      <div className="h-16" />
       {children}
       <Footer />
     </div>
