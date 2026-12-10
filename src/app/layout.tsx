@@ -32,8 +32,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://saarthicalling.in"),
   alternates: { canonical: "/" },
   icons: {
-    icon: "/saarthi-calling-logo.png",
-    apple: "/saarthi-calling-logo.png",
+    icon: "/karya-saarthi-logo.png",
+    apple: "/karya-saarthi-logo.png",
+    shortcut: "/favicon.ico",
   },
   openGraph: {
     type: "website",

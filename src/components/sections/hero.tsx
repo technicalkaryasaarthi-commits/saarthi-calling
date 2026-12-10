@@ -156,8 +156,8 @@ export function Hero() {
     <section className="relative overflow-hidden bg-background">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(56,189,248,0.12),transparent)]" />
-        <div className="absolute -top-32 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full border border-dashed border-teal-500/25 dark:border-sky-400/25 animate-spin-slow" />
-        <div className="absolute top-24 left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full border border-amber-500/20 animate-spin-slow" style={{ animationDuration: "28s", animationDirection: "reverse" }} />
+        <div className="absolute -top-32 left-1/2 h-[min(560px,120vw)] w-[min(900px,170vw)] -translate-x-1/2 rounded-full border border-dashed border-teal-500/25 dark:border-sky-400/25 animate-spin-slow" />
+        <div className="absolute top-24 left-1/2 h-[min(420px,95vw)] w-[min(680px,140vw)] -translate-x-1/2 rounded-full border border-amber-500/20 animate-spin-slow" style={{ animationDuration: "28s", animationDirection: "reverse" }} />
         <Particle x="8%" y="18%" size="h-8 w-8" color="accent" delay={0} />
         <Particle x="86%" y="24%" size="h-6 w-6" color="highlight" delay={2} />
         <Particle x="14%" y="68%" size="h-10 w-10" color="primary" delay={4} />
