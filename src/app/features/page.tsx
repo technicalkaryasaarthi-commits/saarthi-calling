@@ -1,5 +1,3 @@
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { BackButton } from "@/components/ui/back-button";
 import { Phone, MessageCircle, Layout, Tag, Users, BarChart3, ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -39,8 +37,7 @@ const FEATURES = [
 
 export default function FeaturesPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Navbar />
+    <div className="flex flex-1 flex-col bg-background w-full">
       <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
         <BackButton className="mb-8" />
         <div className="w-full">
@@ -76,7 +73,6 @@ export default function FeaturesPage() {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

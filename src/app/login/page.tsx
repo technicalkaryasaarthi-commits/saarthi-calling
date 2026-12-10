@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { Mail, Lock, ArrowRight, ArrowLeft, Eye, EyeOff, CheckCircle2, Sparkles, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LogoBadge, BrandName } from "@/components/layout/logo-badge";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { KARYA_SAARTHI_URL } from "@/lib/site";
 
 export default function LoginPage() {
@@ -44,16 +43,13 @@ export default function LoginPage() {
     "w-full pl-10 pr-3 py-2.5 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400";
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-background px-4 py-10">
+    <div className="relative flex flex-1 items-center justify-center bg-background px-4 py-10 w-full">
       <Link
         href="/"
         className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 text-sm font-bold tracking-wide text-[#0F2C59] dark:text-sky-100 hover:text-[#0D9488] dark:hover:text-sky-300 px-3 py-2 rounded-lg border border-slate-300 dark:border-[#2B4C73] bg-white/80 dark:bg-[#102A43]/80 backdrop-blur transition-colors"
       >
         <ArrowLeft className="h-4 w-4" /> Back to Home
       </Link>
-      <div className="absolute top-4 right-4 z-10">
-        <ThemeToggle />
-      </div>
 
       <div className="max-w-md w-full">
         <div className="flex flex-col items-center mb-8">

@@ -1,8 +1,6 @@
 "use client";
 
 import React from "react";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import { BackButton } from "@/components/ui/back-button";
 import { Phone, MessageCircle, Filter, Clock, CheckCircle2, Search, UserPlus, X, PhoneCall, TrendingUp } from "lucide-react";
@@ -193,8 +191,7 @@ export default function DemoPage() {
     "w-full rounded-lg border border-input bg-background px-3 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400";
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Navbar />
+    <div className="flex flex-1 flex-col bg-background w-full">
       <main className="flex-1 px-4 py-10 sm:px-8 lg:px-12 xl:px-16">
         <BackButton className="mb-8" />
         <div className="w-full">
@@ -300,7 +297,6 @@ export default function DemoPage() {
           </div>
         </div>
       </main>
-      <Footer />
 
       {showAdd && (
         <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-sm p-0 sm:p-4" onClick={() => setShowAdd(false)}>

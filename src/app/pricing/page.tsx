@@ -2,8 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import { BackButton } from "@/components/ui/back-button";
 import { motion } from "framer-motion";
@@ -51,8 +49,7 @@ export default function Pricing() {
   const [billing, setBilling] = React.useState<Billing>("monthly");
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Navbar />
+    <div className="flex flex-1 flex-col bg-background w-full">
       <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
         <BackButton className="mb-8" />
         <div className="w-full">
@@ -148,7 +145,6 @@ export default function Pricing() {
           </p>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

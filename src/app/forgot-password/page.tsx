@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Mail, Lock, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle2, KeyRound, ShieldCheck } from "lucide-react";
 import { LogoBadge, BrandName } from "@/components/layout/logo-badge";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { KARYA_SAARTHI_URL } from "@/lib/site";
 
 const RESEND_SECONDS = 30;
@@ -90,16 +89,13 @@ export default function ForgotPasswordPage() {
   ];
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-background px-4 py-10 overflow-hidden">
+    <div className="relative flex flex-1 items-center justify-center bg-background px-4 py-10 w-full overflow-hidden">
       <Link
         href="/login"
         className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 text-sm font-bold tracking-wide text-[#0F2C59] dark:text-sky-100 hover:text-[#0D9488] dark:hover:text-sky-300 px-3 py-2 rounded-lg border border-slate-300 dark:border-[#2B4C73] bg-white/80 dark:bg-[#102A43]/80 backdrop-blur transition-colors"
       >
         <ArrowLeft className="h-4 w-4" /> Back to Login Page
       </Link>
-      <div className="absolute top-4 right-4 z-10">
-        <ThemeToggle />
-      </div>
 
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-8">

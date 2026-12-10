@@ -1,11 +1,8 @@
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { BackButton } from "@/components/ui/back-button";
 
 export default function Terms() {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Navbar />
+    <div className="flex flex-1 flex-col bg-background w-full">
       <main className="flex-1 py-20 px-4 md:px-8">
         <BackButton className="mb-8" />
         <div className="max-w-3xl mx-auto">
@@ -21,7 +18,6 @@ export default function Terms() {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

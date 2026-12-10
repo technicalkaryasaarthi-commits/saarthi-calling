@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { VisualEffects } from "@/components/layout/visual-effects";
+import { PublicChrome } from "@/components/layout/public-chrome";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -67,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`min-h-full flex flex-col font-sans ${jakarta.variable}`}>
         <VisualEffects />
-        {children}
+        <PublicChrome>{children}</PublicChrome>
       </body>
     </html>
   );
