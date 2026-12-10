@@ -53,7 +53,7 @@ export default function HowItWorks() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <main className="flex-1 px-4 py-12 sm:px-6 sm:py-16 lg:px-10 xl:px-14">
+      <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
         <div className="w-full">
           <BackButton className="mb-8" />
           <div className="text-center mb-10 sm:mb-14">
@@ -98,7 +98,7 @@ export default function HowItWorks() {
                   {step.n}
                 </span>
                 <div className="relative">
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0F2C59] to-[#0D9488] dark:from-sky-500 dark:to-teal-500 text-white shadow-lg">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0F2C59] to-[#0D9488] dark:from-sky-500 dark:to-teal-500 text-white shadow-lg animate-coin-spin [animation-duration:8s]">
                     <Icon className="h-7 w-7" />
                   </span>
                   <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#0D9488] dark:text-sky-300">Step {step.n} of 04</p>

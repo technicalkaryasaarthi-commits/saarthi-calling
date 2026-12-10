@@ -124,12 +124,24 @@
   .backface-hidden { backface-visibility: hidden; }
 }
 
+/* 3D spinning coin badges — rotateY coin flip in perspective.
+   Defined with @utility so variants like group-hover:animate-coin-spin work. */
+@keyframes coin-spin {
+  from { transform: perspective(500px) rotateY(0deg); }
+  to { transform: perspective(500px) rotateY(360deg); }
+}
+
+@utility animate-coin-spin {
+  animation: coin-spin 6s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-rotate-grid,
   .animate-spin-slow,
   .animate-float,
-  .animate-float-delayed {
+  .animate-float-delayed,
+  .animate-coin-spin {
     animation: none;
   }
 }

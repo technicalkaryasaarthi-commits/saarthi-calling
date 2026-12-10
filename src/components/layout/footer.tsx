@@ -54,7 +54,7 @@ const socialLinks = [
 export function Footer() {
   return (
     <footer className="border-t border-slate-300/80 bg-white text-slate-700 dark:border-[#2B4C73] dark:bg-[#0B192C] dark:text-slate-300">
-      <div className="w-full px-4 py-10 sm:px-6 md:py-14 lg:px-10 xl:px-14">
+      <div className="w-full px-4 py-10 sm:px-8 md:py-14 lg:px-12 xl:px-16">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div className="col-span-2 space-y-5 md:col-span-1">
             <div className="flex items-center gap-3">
@@ -86,7 +86,7 @@ export function Footer() {
             {footerLinks.Product.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={`${link.href}?from=footer`}
                 className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#0D9488] dark:hover:text-sky-300 transition-colors block"
               >
                 {link.label}
@@ -99,7 +99,7 @@ export function Footer() {
             {footerLinks.Company.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={`${link.href}?from=footer`}
                 className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#0D9488] dark:hover:text-sky-300 transition-colors block"
               >
                 {link.label}
@@ -117,7 +117,7 @@ export function Footer() {
                     {SUPPORT_PHONE}
                   </a>
                   <span className="text-slate-400 dark:text-slate-500" aria-hidden="true">·</span>
-                  <Link href="/contact" className="text-sm font-semibold text-[#0D9488] dark:text-sky-300 hover:underline">
+                  <Link href="/contact?from=footer" className="text-sm font-semibold text-[#0D9488] dark:text-sky-300 hover:underline">
                     Contact page
                   </Link>
                 </div>

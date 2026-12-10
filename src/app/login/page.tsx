@@ -7,6 +7,7 @@ import { Mail, Lock, ArrowRight, ArrowLeft, Eye, EyeOff, CheckCircle2, Sparkles,
 import { Button } from "@/components/ui/button";
 import { LogoBadge, BrandName } from "@/components/layout/logo-badge";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { KARYA_SAARTHI_URL } from "@/lib/site";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -168,7 +169,11 @@ export default function LoginPage() {
           </div>
 
           <p className="mt-8 text-center text-xs text-muted-foreground">
-            Powered by <Link href="/" className="text-[#0D9488] dark:text-sky-300 hover:underline font-bold">Karya Saarthi</Link> •{" "}
+            Powered by{" "}
+            <a href={KARYA_SAARTHI_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0D9488] dark:text-sky-300 hover:underline hover:text-emerald-600 dark:hover:text-sky-200 transition-colors">
+              Karya Saarthi
+            </a>{" "}
+            •{" "}
             <Link href="/terms" className="text-[#0D9488] dark:text-sky-300 hover:underline">Terms</Link> •{" "}
             <Link href="/privacy" className="text-[#0D9488] dark:text-sky-300 hover:underline">Privacy</Link>
           </p>

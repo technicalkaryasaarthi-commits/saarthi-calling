@@ -41,10 +41,9 @@ export default function FeaturesPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <main className="flex-1 px-4 py-12 sm:px-6 sm:py-16 lg:px-10 xl:px-14">
+      <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
         <BackButton className="mb-8" />
         <div className="w-full">
-          <BackButton className="mb-8" />
           <div className="text-center mb-12">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">Features</h1>
             <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -58,7 +57,7 @@ export default function FeaturesPage() {
                 key={f.title}
                 className="group rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-6 shadow-sm hover:-translate-y-1 hover:shadow-xl hover:border-[#0D9488]/60 dark:hover:border-sky-400/60 transition-all"
               >
-                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300 group-hover:bg-[#0D9488] group-hover:text-white transition-colors">
+                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300 group-hover:bg-[#0D9488] group-hover:text-white group-hover:animate-coin-spin [animation-duration:1.4s] transition-colors">
                   <f.icon className="h-5 w-5" />
                 </span>
                 <h2 className="text-lg font-extrabold tracking-wide text-foreground">{f.title}</h2>

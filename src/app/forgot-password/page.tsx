@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Mail, Lock, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle2, KeyRound, ShieldCheck } from "lucide-react";
 import { LogoBadge, BrandName } from "@/components/layout/logo-badge";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { KARYA_SAARTHI_URL } from "@/lib/site";
 
 const RESEND_SECONDS = 30;
 
@@ -94,7 +95,7 @@ export default function ForgotPasswordPage() {
         href="/login"
         className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 text-sm font-bold tracking-wide text-[#0F2C59] dark:text-sky-100 hover:text-[#0D9488] dark:hover:text-sky-300 px-3 py-2 rounded-lg border border-slate-300 dark:border-[#2B4C73] bg-white/80 dark:bg-[#102A43]/80 backdrop-blur transition-colors"
       >
-        <ArrowLeft className="h-4 w-4" /> Back to Login
+        <ArrowLeft className="h-4 w-4" /> Back to Login Page
       </Link>
       <div className="absolute top-4 right-4 z-10">
         <ThemeToggle />
@@ -267,6 +268,16 @@ export default function ForgotPasswordPage() {
               </button>
             </div>
           )}
+
+          <p className="mt-7 border-t border-border pt-4 text-center text-xs text-muted-foreground">
+            Powered by{" "}
+            <a href={KARYA_SAARTHI_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0D9488] dark:text-sky-300 hover:underline hover:text-emerald-600 dark:hover:text-sky-200 transition-colors">
+              Karya Saarthi
+            </a>{" "}
+            •{" "}
+            <Link href="/terms" className="hover:underline">Terms</Link> •{" "}
+            <Link href="/privacy" className="hover:underline">Privacy</Link>
+          </p>
         </div>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">

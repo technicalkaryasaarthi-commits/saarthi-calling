@@ -53,7 +53,7 @@ const nodePositions = [
 export function Features() {
   return (
     <section className="bg-muted/40 dark:bg-[#0B192C]">
-      <div className="w-full px-4 py-20 sm:px-6 md:py-28 lg:px-10 xl:px-14">
+      <div className="w-full px-4 py-20 sm:px-8 md:py-28 lg:px-12 xl:px-16">
         <div className="text-center mb-14">
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">Everything a telecaller needs</h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -84,7 +84,10 @@ export function Features() {
 
         {/* Desktop: rotating circular orbital flowchart */}
         <div className="relative mx-auto mt-12 hidden aspect-square w-full max-w-[580px] md:block" aria-label="Workflow: Import Leads, One-Tap Dial, Auto Follow-Up, Close Deals">
-          <div className="absolute inset-10 rounded-full border-2 border-dashed border-teal-500/40 dark:border-sky-400/35 animate-spin-slow" />
+          <div className="absolute inset-10 rounded-full border-2 border-dashed border-teal-500/40 dark:border-sky-400/35 animate-spin-slow">
+            <span aria-hidden="true" className="absolute left-1/2 top-0 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "radial-gradient(circle at 32% 30%, #ffffff 0%, #7dd3fc 38%, #0284c7 72%, #0c4a6e 100%)", boxShadow: "0 0 14px 3px rgba(56,189,248,0.55)" }} />
+            <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-3.5 w-3.5 -translate-x-1/2 translate-y-1/2 rounded-full" style={{ background: "radial-gradient(circle at 32% 30%, #fff7ed 0%, #fbbf24 40%, #d97706 74%, #92400e 100%)", boxShadow: "0 0 12px 3px rgba(245,158,11,0.5)" }} />
+          </div>
           <div className="absolute inset-24 rounded-full border border-amber-500/30" />
           <div className="absolute top-1/2 left-1/2 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#0F2C59] to-[#0D9488] dark:from-[#1E3A5F] dark:to-[#0D9488] text-white shadow-2xl text-center px-3">
             <Phone className="h-6 w-6 mb-1" />
@@ -94,7 +97,7 @@ export function Features() {
             <div key={s.n} className={`absolute ${nodePositions[i]}`}>
               <div className="group w-44 rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 shadow-xl text-left transition-transform hover:scale-105">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300 group-hover:animate-coin-spin [animation-duration:1.4s]">
                     <s.icon className="h-4 w-4" />
                   </span>
                   <span className="text-[11px] font-extrabold tracking-widest text-[#0D9488] dark:text-sky-300">STEP {s.n}</span>
@@ -131,7 +134,7 @@ function WorkflowCard({ step }: { step: (typeof workflow)[number] }) {
 function FeatureCard({ icon: Icon, title, desc }: { icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; title: string; desc: string }) {
   return (
     <div className="group relative rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-6 shadow-sm hover:border-[#0D9488]/60 dark:hover:border-sky-400/60 hover:-translate-y-1 hover:shadow-xl transition-all">
-      <div className="w-11 h-11 rounded-xl bg-teal-600/10 dark:bg-sky-400/15 flex items-center justify-center text-teal-700 dark:text-sky-300 group-hover:bg-[#0D9488] group-hover:text-white transition-colors mb-4">
+      <div className="w-11 h-11 rounded-xl bg-teal-600/10 dark:bg-sky-400/15 flex items-center justify-center text-teal-700 dark:text-sky-300 group-hover:bg-[#0D9488] group-hover:text-white group-hover:animate-coin-spin [animation-duration:1.4s] transition-colors mb-4">
         <Icon className="h-5 w-5" />
       </div>
       <h3 className="text-lg font-extrabold tracking-wide text-foreground mb-2">{title}</h3>

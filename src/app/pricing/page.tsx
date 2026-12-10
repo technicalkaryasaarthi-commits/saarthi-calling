@@ -53,7 +53,7 @@ export default function Pricing() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <main className="flex-1 px-4 py-12 sm:px-6 sm:py-16 lg:px-10 xl:px-14">
+      <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
         <BackButton className="mb-8" />
         <div className="w-full">
           <div className="text-center mb-10">
@@ -100,7 +100,7 @@ export default function Pricing() {
                 animate={{ opacity: 1, y: 0 }}
                 whileHover={{ rotateX: -4, rotateY: 5, y: -8, scale: 1.015 }}
                 transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                className={`preserve-3d relative flex flex-col rounded-3xl border-2 p-7 sm:p-8 ${
+                className={`group preserve-3d relative flex flex-col rounded-3xl border-2 p-7 sm:p-8 ${
                   p.popular
                     ? "border-[#0D9488] dark:border-sky-400 bg-card shadow-[0_24px_60px_-20px_rgba(13,148,136,0.45)] dark:shadow-[0_24px_60px_-20px_rgba(56,189,248,0.4)]"
                     : "border-slate-300/80 dark:border-[#2B4C73] bg-card shadow-sm"
@@ -123,7 +123,7 @@ export default function Pricing() {
                 <ul className="mt-7 mb-8 flex-1 space-y-3">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300 group-hover:animate-coin-spin [animation-duration:1.2s]">
                         <Check className="h-3 w-3" />
                       </span>
                       {f}

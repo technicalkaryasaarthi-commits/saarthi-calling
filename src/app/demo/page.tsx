@@ -195,7 +195,7 @@ export default function DemoPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <main className="flex-1 px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
+      <main className="flex-1 px-4 py-10 sm:px-8 lg:px-12 xl:px-16">
         <BackButton className="mb-8" />
         <div className="w-full">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between mb-8">
@@ -377,7 +377,7 @@ function KPIStat({ label, value, icon: Icon }: { label: string; value: React.Rea
     <div className="rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 sm:p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-muted-foreground">{label}</p>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300 animate-coin-spin [animation-duration:7s]">
           <Icon className="h-4 w-4" />
         </span>
       </div>

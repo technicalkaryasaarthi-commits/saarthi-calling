@@ -164,7 +164,7 @@ export function Hero() {
         <Particle x="72%" y="72%" size="h-5 w-5" color="accent" delay={1} />
       </div>
 
-      <div className="relative z-10 w-full px-4 py-16 sm:px-6 sm:py-24 md:py-28 lg:px-10 xl:px-14">
+      <div className="relative z-10 w-full px-4 py-16 sm:px-8 sm:py-24 md:py-28 lg:px-12 xl:px-16">
         <div className="text-center mx-auto max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 dark:bg-[#102A43] px-4 py-1.5 text-xs font-extrabold text-accent dark:text-sky-300 uppercase tracking-wider mb-6 border border-primary/20 dark:border-[#2B4C73]">
             Live CRM Demo Available

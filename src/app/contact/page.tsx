@@ -18,7 +18,7 @@ export default function Contact() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <main className="flex-1 px-4 py-12 sm:px-6 sm:py-16 lg:px-10 xl:px-14">
+      <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
         <div className="w-full">
           <BackButton className="mb-8" />
           <div className="text-center mb-12">
