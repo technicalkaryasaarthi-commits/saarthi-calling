@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Phone, MessageCircle, Layout, Tag, Users, BarChart3 } from "lucide-react";
+import { Phone, MessageCircle, Layout, Tag, Users, BarChart3, Upload, MousePointerClick, BellRing, Trophy, ArrowRight } from "lucide-react";
 
 const features = [
   {
@@ -36,34 +36,105 @@ const features = [
   },
 ];
 
+const workflow = [
+  { n: "01", icon: Upload, title: "Import Leads", desc: "Upload or sync from your CRM in seconds." },
+  { n: "02", icon: MousePointerClick, title: "One-Tap Dial", desc: "Click-to-call with auto disposition tags." },
+  { n: "03", icon: BellRing, title: "Auto Follow-Up", desc: "WhatsApp reminders so no lead goes cold." },
+  { n: "04", icon: Trophy, title: "Close Deals", desc: "Track the pipeline and win more business." },
+];
+
+const nodePositions = [
+  "top-0 left-1/2 -translate-x-1/2",
+  "right-0 top-1/2 -translate-y-1/2 translate-x-2",
+  "bottom-0 left-1/2 -translate-x-1/2",
+  "left-0 top-1/2 -translate-y-1/2 -translate-x-2",
+];
+
 export function Features() {
   return (
-    <section className="bg-muted/30">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 md:py-32">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">Built around your calling workflow</h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Everything a telecaller needs — from the first dial to the closed deal — in one place.
+    <section className="bg-muted/40 dark:bg-[#0B192C]">
+      <div className="w-full px-4 py-20 sm:px-6 md:py-28 lg:px-10 xl:px-14">
+        <div className="text-center mb-14">
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">Everything a telecaller needs</h2>
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            From the first dial to the closed deal — calling, follow-ups, and pipeline in one place.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {features.map((feature) => (
             <FeatureCard key={feature.title} {...feature} />
           ))}
+        </div>
+
+        {/* Circular orbital workflow */}
+        <div className="mt-24 text-center">
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">Built around your calling workflow</h2>
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+            Four steps, one loop — import, dial, follow up, close. Watch it turn below.
+          </p>
+        </div>
+
+        {/* Mobile / tablet: simple 2×2 grid */}
+        <div className="mt-10 grid grid-cols-2 gap-4 md:hidden">
+          {workflow.map((s) => (
+            <WorkflowCard key={s.n} step={s} />
+          ))}
+        </div>
+
+        {/* Desktop: rotating circular orbital flowchart */}
+        <div className="relative mx-auto mt-12 hidden aspect-square w-full max-w-[580px] md:block" aria-label="Workflow: Import Leads, One-Tap Dial, Auto Follow-Up, Close Deals">
+          <div className="absolute inset-10 rounded-full border-2 border-dashed border-teal-500/40 dark:border-sky-400/35 animate-spin-slow" />
+          <div className="absolute inset-24 rounded-full border border-amber-500/30" />
+          <div className="absolute top-1/2 left-1/2 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#0F2C59] to-[#0D9488] dark:from-[#1E3A5F] dark:to-[#0D9488] text-white shadow-2xl text-center px-3">
+            <Phone className="h-6 w-6 mb-1" />
+            <span className="text-xs font-extrabold tracking-wide leading-tight">Saarthi Calling Loop</span>
+          </div>
+          {workflow.map((s, i) => (
+            <div key={s.n} className={`absolute ${nodePositions[i]}`}>
+              <div className="group w-44 rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 shadow-xl text-left transition-transform hover:scale-105">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300">
+                    <s.icon className="h-4 w-4" />
+                  </span>
+                  <span className="text-[11px] font-extrabold tracking-widest text-[#0D9488] dark:text-sky-300">STEP {s.n}</span>
+                </div>
+                <h3 className="mt-2 font-extrabold tracking-wide text-foreground leading-tight">{s.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.desc}</p>
+              </div>
+            </div>
+          ))}
+          <ArrowRight className="absolute right-[13%] top-[18%] h-5 w-5 text-teal-600 dark:text-sky-300 rotate-[35deg]" aria-hidden="true" />
+          <ArrowRight className="absolute right-[13%] bottom-[18%] h-5 w-5 text-teal-600 dark:text-sky-300 rotate-[145deg]" aria-hidden="true" />
+          <ArrowRight className="absolute left-[13%] bottom-[18%] h-5 w-5 text-teal-600 dark:text-sky-300 rotate-[215deg]" aria-hidden="true" />
+          <ArrowRight className="absolute left-[13%] top-[18%] h-5 w-5 text-teal-600 dark:text-sky-300 rotate-[325deg]" aria-hidden="true" />
         </div>
       </div>
     </section>
   );
 }
 
+function WorkflowCard({ step }: { step: (typeof workflow)[number] }) {
+  const Icon = step.icon;
+  return (
+    <div className="rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 shadow-sm">
+      <span className="text-[11px] font-extrabold tracking-widest text-[#0D9488] dark:text-sky-300">STEP {step.n}</span>
+      <div className="mt-2 flex items-center gap-2">
+        <Icon className="h-5 w-5 text-teal-700 dark:text-sky-300" />
+        <h3 className="font-extrabold tracking-wide text-foreground leading-tight">{step.title}</h3>
+      </div>
+      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{step.desc}</p>
+    </div>
+  );
+}
+
 function FeatureCard({ icon: Icon, title, desc }: { icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; title: string; desc: string }) {
   return (
-    <div className="group relative p-6 rounded-2xl border border-border bg-card hover:border-accent/50 transition-colors">
-      <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-colors mb-4">
+    <div className="group relative rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-6 shadow-sm hover:border-[#0D9488]/60 dark:hover:border-sky-400/60 hover:-translate-y-1 hover:shadow-xl transition-all">
+      <div className="w-11 h-11 rounded-xl bg-teal-600/10 dark:bg-sky-400/15 flex items-center justify-center text-teal-700 dark:text-sky-300 group-hover:bg-[#0D9488] group-hover:text-white transition-colors mb-4">
         <Icon className="h-5 w-5" />
       </div>
-      <h3 className="text-lg font-bold text-foreground mb-2">{title}</h3>
+      <h3 className="text-lg font-extrabold tracking-wide text-foreground mb-2">{title}</h3>
       <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
     </div>
   );

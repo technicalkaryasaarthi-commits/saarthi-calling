@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
-export function BackButton({ label = "← Back to Home", className = "" }: { label?: string; className?: string }) {
+export function BackButton({ label = "Back to Home", className = "" }: { label?: string; className?: string }) {
   const router = useRouter();
 
   const handleBack = () => {

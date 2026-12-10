@@ -2,8 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { Menu, Phone, User, Moon, Sun } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, X, User, ArrowRight } from "lucide-react";
 import { LogoBadge, BrandName } from "./logo-badge";
+import { ThemeToggle } from "./theme-toggle";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -15,103 +17,115 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+/**
+ * Desktop nav only at xl (>=1280px). Between 768–1280px the brand +
+ * 6 links + Login + Start Free + toggle used to collide and wrap
+ * (the split-screen overlap bug), so that range gets the drawer.
+ */
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
+  const pathname = usePathname();
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-xl shadow-sm dark:border-slate-800 dark:bg-[#0B1426]/95">
-      <div className="flex items-center justify-between px-4 py-3 md:px-8 md:py-4">
-        <div className="flex items-center gap-4">
-          <LogoBadge size={36} />
-          <BrandName className="hidden sm:block" />
-        </div>
+    <header className="sticky top-0 z-50 w-full border-b border-slate-300/80 bg-white/95 backdrop-blur-xl shadow-sm dark:border-[#2B4C73] dark:bg-[#0B192C]/95">
+      <div className="flex w-full items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-10 xl:gap-10 xl:px-14">
+        <Link href="/" className="flex min-w-0 items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
+          <LogoBadge size={40} />
+          <BrandName className="hidden min-[420px]:flex" />
+        </Link>
 
-        <div className="hidden md:flex items-center gap-7">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-[#0F2C59] dark:text-slate-300 hover:text-[#0D9488] dark:hover:text-amber-400 transition-colors relative group"
-            >
-              <span className="relative">
-                {link.label}
-                <span className="absolute -bottom-[2px] left-0 right-0 h-[2px] bg-[#0D9488] dark:bg-amber-400 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
-              </span>
-            </Link>
-          ))}
-        </div>
+        <nav aria-label="Primary" className="hidden items-center gap-7 xl:flex xl:gap-10">
+          {navLinks.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`whitespace-nowrap text-[15px] xl:text-[17px] font-bold tracking-wide transition-colors relative group ${
+                  active
+                    ? "text-[#0D9488] dark:text-sky-300"
+                    : "text-[#0F2C59] dark:text-slate-100 hover:text-[#0D9488] dark:hover:text-sky-300"
+                }`}
+              >
+                <span className="relative">
+                  {link.label}
+                  <span
+                    className={`absolute -bottom-[2px] left-0 right-0 h-[2px] bg-[#0D9488] dark:bg-sky-300 origin-left transition-transform duration-300 ${
+                      active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
 
-        <div className="hidden md:flex items-center gap-3">
-          <ThemeToggle className="hidden sm:flex" />
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
+          <ThemeToggle />
           <Link href="/login">
-            <Button size="sm" className="flex items-center gap-1.5 border-2 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white dark:border-amber-400/70 dark:text-amber-300 dark:hover:bg-amber-400 dark:hover:text-slate-950 font-semibold px-4 py-2 rounded-xl transition-all">
+            <Button
+              size="sm"
+              className="flex items-center gap-1.5 border-2 border-[#0F2C59] bg-transparent text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white dark:border-sky-300/70 dark:text-sky-200 dark:hover:bg-sky-400 dark:hover:text-[#0B192C] font-bold px-4 py-2 rounded-xl transition-all"
+            >
               <User className="h-4 w-4" /> Login
             </Button>
           </Link>
-          <Link href="/demo">
-            <Button size="sm" className="flex items-center gap-1.5 bg-gradient-to-r from-[#F59E0B] via-[#F97316] to-[#EA580C] hover:from-[#0D9488] hover:to-[#0F2C59] text-white font-bold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all">
-              Start Free <span className="text-xs">→</span>
+          <Link href="/login?mode=demo">
+            <Button
+              size="sm"
+              className="flex items-center gap-1.5 bg-gradient-to-r from-[#F59E0B] via-[#F97316] to-[#EA580C] hover:from-[#0D9488] hover:to-[#0F2C59] text-white font-extrabold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all"
+            >
+              Start Free <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>
         </div>
 
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden p-2 text-[#0F2C59] dark:text-slate-300 hover:bg-accent dark:hover:bg-[#1E293B] rounded-md"
-          aria-label="Open menu"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
+          <ThemeToggle />
+          <button
+            onClick={() => setOpen(!open)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#0F2C59]/70 text-[#0F2C59] dark:border-sky-300/60 dark:text-sky-200 hover:bg-slate-100 dark:hover:bg-[#1E3A5F] transition-colors"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0B1426]">
+        <div className="xl:hidden border-t border-slate-300/80 dark:border-[#2B4C73] bg-white dark:bg-[#0B192C]">
           <div className="px-4 py-3 space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`block text-sm font-medium ${'text-[#0F2C59] dark:text-slate-300'} hover:text-[#0D9488] dark:hover:text-amber-400 px-3 py-2.5 rounded-md`}
+                className={`block text-[15px] font-bold tracking-wide px-3 py-2.5 rounded-lg transition-colors ${
+                  pathname === link.href
+                    ? "text-[#0D9488] dark:text-sky-300 bg-teal-50 dark:bg-[#102A43]"
+                    : "text-[#0F2C59] dark:text-slate-100 hover:text-[#0D9488] dark:hover:text-sky-300 hover:bg-slate-50 dark:hover:bg-[#102A43]"
+                }`}
               >
                 {link.label}
               </Link>
             ))}
-            <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 mt-2">
-              <ThemeToggle className="w-full justify-start py-2 px-3" />
-              <div className="flex items-center gap-2 px-3 py-2">
-                <Phone className="h-4 w-4 text-muted-foreground" />
-                <span className="text-sm text-muted-foreground dark:text-slate-400">support@karyasaarthi.com</span>
-              </div>
+            <div className="flex gap-2 px-3 pt-3 pb-1">
+              <Link href="/login" onClick={() => setOpen(false)} className="flex-1">
+                <Button variant="outline" className="w-full font-bold">
+                  <User className="mr-2 h-4 w-4" /> Login
+                </Button>
+              </Link>
+              <Link href="/login?mode=demo" onClick={() => setOpen(false)} className="flex-1">
+                <Button className="w-full font-extrabold bg-gradient-to-r from-[#F59E0B] via-[#F97316] to-[#EA580C] text-white">
+                  Start Free <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
       )}
-    </nav>
-  );
-}
-
-function ThemeToggle({ className }: { className?: string }) {
-  const stored = typeof window !== "undefined" ? (localStorage.getItem("saarthi-theme") as "light" | "dark" | null) : null;
-  const system = typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  const [theme, setTheme] = React.useState<"light" | "dark">(stored ?? system);
-
-  React.useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("saarthi-theme", theme);
-  }, [theme]);
-
-  const toggle = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  };
-
-  return (
-    <button
-      onClick={toggle}
-      aria-label="Toggle theme"
-      className={`inline-flex items-center justify-center rounded-md p-2 transition-colors ${className} ${theme === "light" ? "text-[#0F2C59] hover:bg-slate-100" : "text-slate-300 dark:text-white hover:bg-[#1E293B]"}`}
-    >
-      {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
-    </button>
+    </header>
   );
 }

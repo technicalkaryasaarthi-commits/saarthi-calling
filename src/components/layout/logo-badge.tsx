@@ -5,26 +5,37 @@ import Link from "next/link";
 
 export function LogoBadge({ className = "", size = 44 }: { className?: string; size?: number }) {
   return (
-    <Link href="/" className={`flex items-center justify-center rounded-xl overflow-hidden bg-white p-0.5 border border-amber-400/50 shadow-sm shrink-0 ${className}`}>
+    <Link
+      href="/"
+      aria-label="Saarthi Calling — Home"
+      className={`flex items-center justify-center rounded-full overflow-hidden shrink-0 shadow-md shadow-sky-900/10 ${className}`}
+    >
       <Image
-        src="/saarthi-calling-logo.svg"
-        alt="Saarthi Calling"
+        src="/saarthi-calling-logo.png"
+        alt="Saarthi Calling | Karya Saarthi — Your Trusted Work Companion"
         width={size}
         height={size}
         priority
-        className="object-contain"
+        className="rounded-full object-contain"
       />
     </Link>
   );
 }
 
-export function BrandName({ className = "" }: { className?: string }) {
+/**
+ * Stacked brand lockup: title on top, POWERED BY underneath with a
+ * generous gap and wide tracking so the two lines never touch.
+ */
+export function BrandName({ className = "", align = "left" }: { className?: string; align?: "left" | "center" }) {
+  const centered = align === "center";
   return (
-    <div className={`text-left ${className}`}>
-      <span className="text-lg font-extrabold text-[#0F2C59] dark:text-white tracking-tight">Saarthi Calling</span>
-      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0D9488] dark:text-amber-400 mt-0.5">
-        POWERED BY KARYA SAARTHI
+    <span className={`flex flex-col ${centered ? "items-center text-center" : "items-start text-left"} min-w-0 ${className}`}>
+      <span className="whitespace-nowrap text-base sm:text-lg font-extrabold tracking-wide leading-tight bg-gradient-to-r from-[#0F2C59] to-[#0D9488] bg-clip-text text-transparent dark:from-white dark:via-sky-100 dark:to-sky-300">
+        Saarthi Calling
       </span>
-    </div>
+      <span className="whitespace-nowrap text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.22em] leading-tight mt-1.5 text-[#0D9488] dark:text-sky-300">
+        Powered by Karya Saarthi
+      </span>
+    </span>
   );
 }

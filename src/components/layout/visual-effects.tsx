@@ -15,9 +15,14 @@ function OrbitRing({ className, delay, duration }: { className?: string; delay: 
 }
 
 function Particle({ x, y, size, color, delay }: { x: string; y: string; size: string; color: string; delay: number }) {
+  const colors: Record<string, string> = {
+    accent: "bg-teal-500/40",
+    highlight: "bg-amber-500/40",
+    primary: "bg-sky-500/35",
+  };
   return (
     <motion.div
-      className={`absolute rounded-full bg-${color}/60 blur-md ${size} animate-pulse-glow`}
+      className={`absolute rounded-full blur-md ${colors[color] ?? colors.accent} ${size} animate-pulse-glow`}
       style={{
         left: x,
         top: y,
@@ -37,10 +42,11 @@ export function VisualEffects() {
         style={{ backgroundSize: "200% 200%" }}
       />
 
-      {/* Rotating Orbital Rings */}
-      <OrbitRing className="w-[700px] h-[700px] border-t-[#0F766E]/50 border-r-transparent" delay={0} duration={45} />
-      <OrbitRing className="w-[520px] h-[520px] border-l-[#F59E0B]/50 border-b-transparent" delay={8} duration={38} />
-      <OrbitRing className="w-[340px] h-[340px] border-[#0D9488]/40" delay={15} duration={32} />
+      {/* Rotating Orbital Rings — sized in viewport-relative units so they
+          stay crisp on phones and never trigger horizontal scroll. */}
+      <OrbitRing className="h-[min(700px,150vw)] w-[min(700px,150vw)] border-t-[#0F766E]/50 border-r-transparent" delay={0} duration={45} />
+      <OrbitRing className="h-[min(520px,115vw)] w-[min(520px,115vw)] border-l-[#F59E0B]/50 border-b-transparent" delay={8} duration={38} />
+      <OrbitRing className="h-[min(340px,80vw)] w-[min(340px,80vw)] border-[#0D9488]/40" delay={15} duration={32} />
 
       {/* Glowing Particles */}
       <Particle x="10%" y="20%" size="w-10 h-10" color="accent" delay={0} />

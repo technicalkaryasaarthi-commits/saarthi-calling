@@ -1,80 +1,151 @@
 "use client";
 
+import React from "react";
+import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import { BackButton } from "@/components/ui/back-button";
 import { motion } from "framer-motion";
+import { Check, Sparkles } from "lucide-react";
+
+type Billing = "monthly" | "annual";
+
+const PLANS = [
+  {
+    name: "Starter",
+    tagline: "For individual telecallers",
+    monthly: "₹0",
+    annual: "₹0",
+    period: "forever free",
+    features: ["Up to 50 leads", "1-tap calling", "Basic follow-ups", "Call disposition tags"],
+    popular: false,
+    cta: "Start Free",
+    href: "/login?mode=demo",
+  },
+  {
+    name: "Growth",
+    tagline: "For growing teams",
+    monthly: "₹999",
+    annual: "₹799",
+    period: "/ month",
+    features: ["Unlimited leads", "WhatsApp automation", "Team analytics", "Visit tracking", "Pipeline management"],
+    popular: true,
+    cta: "Get Started",
+    href: "/login?mode=demo",
+  },
+  {
+    name: "Enterprise",
+    tagline: "For large organizations",
+    monthly: "Custom",
+    annual: "Custom",
+    period: "tailored quote",
+    features: ["Everything in Growth", "API access", "Dedicated support", "Custom roles & permissions"],
+    popular: false,
+    cta: "Talk to Sales",
+    href: "/contact",
+  },
+];
 
 export default function Pricing() {
+  const [billing, setBilling] = React.useState<Billing>("monthly");
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <main className="flex-1 py-20 px-4 md:px-8">
+      <main className="flex-1 px-4 py-12 sm:px-6 sm:py-16 lg:px-10 xl:px-14">
         <BackButton className="mb-8" />
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 text-balance">
+        <div className="w-full">
+          <div className="text-center mb-10">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">
               Simple, Transparent Pricing
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Start free. Scale as your team grows.
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+              Start free. Scale as your team grows. No hidden charges, ever.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Starter",
-                price: "₹0",
-                desc: "For individual telecallers",
-                features: ["Up to 50 leads", "1-tap calling", "Basic follow-ups"],
-                popular: false,
-              },
-              {
-                name: "Growth",
-                price: "₹999/mo",
-                desc: "For growing teams",
-                features: ["Unlimited leads", "WhatsApp automation", "Team analytics", "Visit tracking"],
-                popular: true,
-              },
-              {
-                name: "Enterprise",
-                price: "Custom",
-                desc: "For large organizations",
-                features: ["Everything in Growth", "API access", "Dedicated support", "Custom roles"],
-                popular: false,
-              },
-            ].map((p) => (
+
+          {/* Monthly / Annual toggle */}
+          <div className="mb-12 flex justify-center">
+            <div className="relative inline-flex rounded-full border-2 border-slate-300 dark:border-[#2B4C73] bg-card p-1 shadow-sm" role="tablist" aria-label="Billing period">
+              {(["monthly", "annual"] as Billing[]).map((b) => (
+                <button
+                  key={b}
+                  role="tab"
+                  aria-selected={billing === b}
+                  onClick={() => setBilling(b)}
+                  className={`relative z-10 rounded-full px-5 py-2 text-sm font-extrabold tracking-wide capitalize transition-colors ${
+                    billing === b ? "text-white dark:text-[#0B192C]" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {billing === b && (
+                    <motion.span
+                      layoutId="billing-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-[#0F2C59] dark:bg-sky-400"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                    />
+                  )}
+                  {b}
+                  {b === "annual" && <span className={`ml-1.5 text-[11px] font-extrabold ${billing === "annual" ? "text-amber-300 dark:text-amber-700" : "text-amber-600 dark:text-amber-400"}`}>−20%</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="perspective-1000 grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
+            {PLANS.map((p) => (
               <motion.div
                 key={p.name}
-                whileHover={{ y: -8 }}
-                className={`relative rounded-2xl border p-8 flex flex-col ${p.popular ? "border-accent bg-accent/5 shadow-[0_0_40px_rgba(13,148,136,0.15)]" : "border-border bg-card shadow-sm"}`}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                whileHover={{ rotateX: -4, rotateY: 5, y: -8, scale: 1.015 }}
+                transition={{ type: "spring", stiffness: 260, damping: 22 }}
+                className={`preserve-3d relative flex flex-col rounded-3xl border-2 p-7 sm:p-8 ${
+                  p.popular
+                    ? "border-[#0D9488] dark:border-sky-400 bg-card shadow-[0_24px_60px_-20px_rgba(13,148,136,0.45)] dark:shadow-[0_24px_60px_-20px_rgba(56,189,248,0.4)]"
+                    : "border-slate-300/80 dark:border-[#2B4C73] bg-card shadow-sm"
+                }`}
               >
                 {p.popular && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-wider shadow-lg shadow-accent/40">
-                      MOST POPULAR
-                    </span>
-                  </div>
+                  <span className="absolute -top-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-lg">
+                    <Sparkles className="h-3.5 w-3.5" /> Most Popular
+                  </span>
                 )}
-                <h3 className="font-bold text-foreground">{p.name}</h3>
-                <p className="text-3xl font-bold text-foreground mt-2 mb-4">{p.price}</p>
-                <p className="text-sm text-muted-foreground mb-8">{p.desc}</p>
-                <ul className="space-y-3 mb-8 flex-1">
+                <h2 className="text-lg font-extrabold tracking-wide text-foreground">{p.name}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
+                <div className="mt-5 flex items-end gap-1.5">
+                  <span className="text-4xl sm:text-5xl font-black tracking-wide text-foreground">{billing === "monthly" ? p.monthly : p.annual}</span>
+                  <span className="pb-1.5 text-sm font-bold text-muted-foreground">{p.period}</span>
+                </div>
+                {p.name === "Growth" && billing === "annual" && (
+                  <p className="mt-1 text-xs font-bold text-[#0D9488] dark:text-sky-300">Billed annually · save ₹2,400/year</p>
+                )}
+                <ul className="mt-7 mb-8 flex-1 space-y-3">
                   {p.features.map((f) => (
-                    <li key={f} className="text-sm text-muted-foreground flex items-center gap-2.5">
-                      <span className="text-accent">✓</span> {f}
+                    <li key={f} className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300">
+                        <Check className="h-3 w-3" />
+                      </span>
+                      {f}
                     </li>
                   ))}
                 </ul>
-                {p.popular ? (
-                  <Button className="w-full">Get Started →</Button>
-                ) : (
-                  <Button variant="outline" className="w-full">Choose</Button>
-                )}
+                <Link href={p.href} className="block">
+                  {p.popular ? (
+                    <Button className="w-full py-3 font-extrabold tracking-wide">{p.cta} →</Button>
+                  ) : (
+                    <Button variant="outline" className="w-full py-3 font-extrabold tracking-wide border-2">
+                      {p.cta}
+                    </Button>
+                  )}
+                </Link>
               </motion.div>
             ))}
           </div>
+
+          <p className="mt-10 text-center text-sm text-muted-foreground">
+            Prices in INR, exclusive of GST. Annual plan on Growth = ₹799/month billed once a year (₹9,588/year).
+          </p>
         </div>
       </main>
       <Footer />

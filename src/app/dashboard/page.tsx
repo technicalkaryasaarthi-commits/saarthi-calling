@@ -59,7 +59,7 @@ function KPICard({ label, value, change, icon: Icon, tColor }: { label: string; 
         <div>
           <p className="text-sm text-muted-foreground">{label}</p>
           <p className="text-2xl font-bold text-foreground">{value}</p>
-          <p className="text-xs font-medium {tColor}">{change}</p>
+          <p className={`text-xs font-medium ${tColor}`}>{change}</p>
         </div>
         <div className="w-10 h-10 rounded-xl bg-muted/50 flex items-center justify-center">
           <Icon className="h-5 w-5 text-muted-foreground" />
@@ -98,7 +98,7 @@ function StatMini({ label, value, tColor }: { label: string; value: number; tCol
   return (
     <div className="p-3 rounded-xl border border-border/50">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className="text-xl font-bold {tColor}">{value}</p>
+      <p className={`text-xl font-bold ${tColor}`}>{value}</p>
     </div>
   );
 }

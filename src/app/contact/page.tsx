@@ -1,60 +1,87 @@
 "use client";
 
+import React from "react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import { BackButton } from "@/components/ui/back-button";
-import { Mail, Phone, MapPin, CheckCircle2 } from "lucide-react";
+import { Mail, Phone, MapPin, CheckCircle2, Send } from "lucide-react";
+import { SUPPORT_PHONE, SUPPORT_PHONE_HREF, SUPPORT_EMAIL, KARYA_SAARTHI_URL } from "@/lib/site";
 
 export default function Contact() {
   const [submitted, setSubmitted] = React.useState(false);
+  const [form, setForm] = React.useState({ name: "", email: "", message: "" });
+
+  const inputCls =
+    "w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400";
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <main className="flex-1 py-20 px-4 md:px-8">
-        <BackButton className="mb-8" />
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 text-balance">
-              Get in Touch
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Have questions about Saarthi Calling? Reach out to our team.
+      <main className="flex-1 px-4 py-12 sm:px-6 sm:py-16 lg:px-10 xl:px-14">
+        <div className="w-full">
+          <BackButton className="mb-8" />
+          <div className="text-center mb-12">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">Get in Touch</h1>
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+              Questions about Saarthi Calling? Call us, email us, or drop a message — we reply fast.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 gap-10">
-            <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
-              <h3 className="text-lg font-bold text-foreground mb-6">Contact Details</h3>
-              <div className="space-y-6">
-                <ContactInfo icon={<Mail className="h-5 w-5 text-accent" />} label="Email" value="support@karyasaarthi.com" href="mailto:support@karyasaarthi.com" />
-                <ContactInfo icon={<Phone className="h-5 w-5 text-accent" />} label="Phone" value="+91 98765 43210" href="tel:+919876543210" />
-                <ContactInfo icon={<MapPin className="h-5 w-5 text-accent" />} label="Office" value="Karya Saarthi HQ, Delhi, India" />
+
+          <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+            <div className="rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card/90 backdrop-blur p-6 sm:p-8 shadow-lg">
+              <h2 className="text-lg font-extrabold tracking-wide text-foreground mb-6">Contact Details</h2>
+              <div className="space-y-4">
+                <ContactInfo icon={<Mail className="h-5 w-5" />} label="Email" value={SUPPORT_EMAIL} href={`mailto:${SUPPORT_EMAIL}`} />
+                <ContactInfo icon={<Phone className="h-5 w-5" />} label="Phone" value={SUPPORT_PHONE} href={SUPPORT_PHONE_HREF} />
+                <ContactInfo icon={<MapPin className="h-5 w-5" />} label="Office" value="Karya Saarthi HQ, Delhi, India" />
               </div>
+              <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
+                Prefer a callback? Send the form and our team will call you back within one business day. Saarthi Calling is built by{" "}
+                <a href={KARYA_SAARTHI_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0D9488] dark:text-sky-300 hover:underline">
+                  Karya Saarthi
+                </a>
+                .
+              </p>
             </div>
-            <form className="space-y-4 rounded-2xl border border-border bg-card p-8 shadow-sm" onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}>
-              <h3 className="text-lg font-bold text-foreground mb-6">Send us a message</h3>
+
+            <form
+              className="space-y-4 rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card/90 backdrop-blur p-6 sm:p-8 shadow-lg"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSubmitted(true);
+              }}
+            >
+              <h2 className="text-lg font-extrabold tracking-wide text-foreground mb-2">Send us a message</h2>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-1">Name</label>
-                  <input className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:outline-none focus:ring-1 focus:ring-accent" />
+                  <label htmlFor="contact-name" className="block text-sm font-bold text-foreground mb-1.5">Name</label>
+                  <input id="contact-name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" className={inputCls} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-1">Email</label>
-                  <input type="email" className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:outline-none focus:ring-1 focus:ring-accent" />
+                  <label htmlFor="contact-email" className="block text-sm font-bold text-foreground mb-1.5">Email</label>
+                  <input id="contact-email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="name@company.com" className={inputCls} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-1">Message</label>
-                  <textarea className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:outline-none focus:ring-1 focus:ring-accent" rows={4} />
+                  <label htmlFor="contact-msg" className="block text-sm font-bold text-foreground mb-1.5">Message</label>
+                  <textarea id="contact-msg" required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="How can we help?" rows={4} className={inputCls} />
                 </div>
-                <Button type="submit" className="w-full">
-                  {submitted ? <><CheckCircle2 className="mr-2 h-4 w-4" /> Message Sent</> : <>Send Message →</>}
+                <Button type="submit" className="w-full py-3 font-extrabold tracking-wide">
+                  {submitted ? (
+                    <>
+                      <CheckCircle2 className="mr-2 h-4 w-4" /> Message Sent
+                    </>
+                  ) : (
+                    <>
+                      Send Message <Send className="ml-2 h-4 w-4" />
+                    </>
+                  )}
                 </Button>
               </div>
               {submitted && (
-                <div className="mt-4 p-3 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30">
-                  <p className="text-sm text-green-700 dark:text-green-400 flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4" /> Thank you! We&apos;ll get back to you soon.
+                <div role="status" className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-400/30 animate-toast-in">
+                  <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" /> Thank you, {form.name.split(" ")[0] || "friend"}! We&apos;ll get back to you soon.
                   </p>
                 </div>
               )}
@@ -67,22 +94,25 @@ export default function Contact() {
   );
 }
 
-import React from "react";
-
 function ContactInfo({ icon, label, value, href }: { icon: React.ReactNode; label: string; value: string; href?: string }) {
-  const Comp = href ? "a" : "div";
-  return (
-    <Comp
-      href={href}
-      className="flex items-center gap-3 p-3 rounded-lg border border-border/50 hover:bg-accent/50 transition-colors"
-      target={href ? "_blank" : undefined}
-      rel={href ? "noopener noreferrer" : undefined}
-    >
-      <span className="shrink-0">{icon}</span>
-      <div>
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{label}</p>
-        <p className="text-sm text-foreground">{value}</p>
-      </div>
-    </Comp>
+  const cls =
+    "flex items-center gap-3 p-3.5 rounded-xl border border-slate-300/70 dark:border-[#2B4C73] bg-muted/40 dark:bg-[#102A43]/60 hover:border-[#0D9488] dark:hover:border-sky-300 transition-colors";
+  const inner = (
+    <>
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300">
+        {icon}
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[11px] font-extrabold text-muted-foreground uppercase tracking-wider">{label}</span>
+        <span className="block truncate text-sm font-bold text-foreground">{value}</span>
+      </span>
+    </>
+  );
+  return href ? (
+    <a href={href} className={cls}>
+      {inner}
+    </a>
+  ) : (
+    <div className={cls}>{inner}</div>
   );
 }

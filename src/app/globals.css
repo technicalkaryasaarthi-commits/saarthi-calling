@@ -1,65 +1,71 @@
 @import "tailwindcss";
 
+/* Tailwind v4: make `dark:` follow the .dark class (toggled at runtime),
+   not the OS colour-scheme media query. Without this, dark: utilities and
+   the CSS variables below disagree and the theme looks broken. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-primary: #0F2C59;
-  --color-accent: #0D9488;
-  --color-highlight: #F59E0B;
-  --color-navy-dark: #060B19;
-  --color-slate-900: #0f172a;
+  --color-primary: #0f2c59;
+  --color-accent: #0d9488;
+  --color-highlight: #f59e0b;
+  --color-ocean-900: #0b192c;
+  --color-ocean-800: #102a43;
+  --color-ocean-700: #1e3a5f;
+  --color-sky-glow: #38bdf8;
 }
 
 :root {
   --background: #ffffff;
-  --foreground: #0F2C59;
+  --foreground: #0f2c59;
   --card: #ffffff;
-  --card-foreground: #0F2C59;
+  --card-foreground: #0f2c59;
   --popover: #ffffff;
-  --popover-foreground: #0F2C59;
-  --primary: #0F2C59;
+  --popover-foreground: #0f2c59;
+  --primary: #0f2c59;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
-  --secondary-foreground: #0F2C59;
+  --secondary-foreground: #0f2c59;
   --muted: #f8fafc;
-  --muted-foreground: #64748b;
-  --accent: #0D9488;
+  --muted-foreground: #475569;
+  --accent: #0d9488;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #0D9488;
+  --border: #cbd5e1;
+  --input: #cbd5e1;
+  --ring: #0d9488;
   --radius: 0.75rem;
   --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+/* Deep Light-Blue / Midnight Ocean — never pure black. */
 .dark {
-  --background: #060B19;
-  --foreground: #f1f5f9;
-  --card: #0b1226;
-  --card-foreground: #f1f5f9;
-  --popover: #0b1226;
-  --popover-foreground: #f1f5f9;
-  --primary: #0F2C59;
-  --primary-foreground: #ffffff;
-  --secondary: #1e293b;
-  --secondary-foreground: #f1f5f9;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #0D9488;
-  --accent-foreground: #ffffff;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #334155;
-  --input: #334155;
-  --ring: #0D9488;
+  --background: #0b192c;
+  --foreground: #eef4fb;
+  --card: #102a43;
+  --card-foreground: #eef4fb;
+  --popover: #102a43;
+  --popover-foreground: #eef4fb;
+  --secondary: #1e3a5f;
+  --secondary-foreground: #eef4fb;
+  --muted: #1e3a5f;
+  --muted-foreground: #a9c2dc;
+  --border: #2b4c73;
+  --input: #2b4c73;
+  --ring: #38bdf8;
 }
 
 @layer base {
+  html {
+    overflow-x: hidden;
+  }
   body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    overflow-x: hidden;
     transition: background 0.3s ease, color 0.3s ease;
   }
 }
@@ -69,45 +75,61 @@
     text-wrap: balance;
   }
 
-  /* 3D Perspective Grid animations */
   @keyframes rotate-grid {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
   }
-
   @keyframes spin-slow {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
   }
-
   @keyframes float {
     from { transform: translateY(0) translateX(0); }
     to { transform: translateY(-20px) translateX(10px); }
   }
-
   @keyframes float-delayed {
     from { transform: translateY(0) translateX(0); }
     to { transform: translateY(-15px) translateX(-10px); }
   }
-
   @keyframes pulse-glow {
     0%, 100% { opacity: 0.4; transform: scale(1); }
     50% { opacity: 0.8; transform: scale(1.1); }
   }
+  /* Metrics ticker: glide left, duplicate content loops seamlessly. */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes page-flip {
+    from { transform: rotateY(-72deg); opacity: 0; }
+    to { transform: rotateY(0deg); opacity: 1; }
+  }
+  @keyframes toast-in {
+    from { transform: translateY(16px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
 
-  .animate-rotate-grid {
-    animation: rotate-grid 20s linear infinite;
-  }
-  .animate-spin-slow {
-    animation: spin-slow 40s linear infinite;
-  }
-  .animate-float {
-    animation: float 6s ease-in-out infinite alternate;
-  }
+  .animate-rotate-grid { animation: rotate-grid 20s linear infinite; }
+  .animate-spin-slow { animation: spin-slow 40s linear infinite; }
+  .animate-float { animation: float 6s ease-in-out infinite alternate; }
+  .animate-float-delayed { animation: float-delayed 8s ease-in-out infinite alternate; }
+  .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+  .animate-marquee { animation: marquee 28s linear infinite; }
+  .animate-marquee:hover { animation-play-state: paused; }
+  .animate-page-flip { animation: page-flip 0.55s cubic-bezier(0.22, 0.9, 0.3, 1) both; }
+  .animate-toast-in { animation: toast-in 0.3s ease-out both; }
+
+  .perspective-1000 { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-rotate-grid,
+  .animate-spin-slow,
+  .animate-float,
   .animate-float-delayed {
-    animation: float-delayed 8s ease-in-out infinite alternate;
-  }
-  .animate-pulse-glow {
-    animation: pulse-glow 4s ease-in-out infinite;
+    animation: none;
   }
 }
