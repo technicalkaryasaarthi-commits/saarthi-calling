@@ -43,7 +43,7 @@ export default function LoginPage() {
     "w-full pl-10 pr-3 py-2.5 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400";
 
   return (
-    <div className="relative flex flex-1 items-center justify-center bg-background px-4 py-10 w-full">
+    <div className="relative flex flex-1 w-full min-w-0 max-w-full items-center justify-center bg-background px-3 py-10 sm:px-4">
       <Link
         href="/"
         className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 text-sm font-bold tracking-wide text-[#0F2C59] dark:text-sky-100 hover:text-[#0D9488] dark:hover:text-sky-300 px-3 py-2 rounded-lg border border-slate-300 dark:border-[#2B4C73] bg-white/80 dark:bg-[#102A43]/80 backdrop-blur transition-colors"
@@ -51,13 +51,13 @@ export default function LoginPage() {
         <ArrowLeft className="h-4 w-4" /> Back to Home
       </Link>
 
-      <div className="max-w-md w-full">
+      <div className="w-full max-w-md min-w-0">
         <div className="flex flex-col items-center mb-8">
           <LogoBadge size={52} className="mb-4" />
           <BrandName align="center" className="[&_span:first-child]:text-2xl" />
         </div>
 
-        <div className="rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-6 sm:p-8 shadow-xl">
+        <div className="min-w-0 rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 shadow-xl sm:p-8">
           <h2 className="text-xl font-extrabold tracking-wide text-foreground mb-1">Welcome back</h2>
           <p className="text-sm text-muted-foreground mb-5">Sign in to access your Saarthi Calling dashboard.</p>
 
@@ -115,7 +115,7 @@ export default function LoginPage() {
                 </button>
               </div>
             </div>
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
               <label className="flex items-center gap-2 text-sm text-muted-foreground cursor-pointer">
                 <input type="checkbox" className="rounded border-input" />
                 Remember me
@@ -146,17 +146,17 @@ export default function LoginPage() {
               <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground">Or continue with</span>
               <span className="h-px flex-1 bg-border" />
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="mt-4 grid min-w-0 grid-cols-2 gap-3">
               <Button
                 variant="outline"
-                className="w-full font-bold transition-all hover:bg-emerald-50 hover:border-emerald-500 hover:text-emerald-700 active:bg-emerald-100 dark:hover:bg-emerald-500/20 dark:hover:border-emerald-400 dark:hover:text-emerald-300 dark:active:bg-emerald-500/30"
+                className="w-full min-w-0 font-bold transition-all hover:bg-emerald-50 hover:border-emerald-500 hover:text-emerald-700 active:bg-emerald-100 dark:hover:bg-emerald-500/20 dark:hover:border-emerald-400 dark:hover:text-emerald-300 dark:active:bg-emerald-500/30"
                 onClick={() => router.push("/dashboard")}
               >
                 <WhatsAppIcon className="mr-2 h-4 w-4" /> WhatsApp
               </Button>
               <Button
                 variant="outline"
-                className="w-full font-bold transition-all hover:bg-sky-50 hover:border-sky-500 hover:text-sky-700 active:bg-sky-100 dark:hover:bg-sky-500/20 dark:hover:border-sky-400 dark:hover:text-sky-200 dark:active:bg-sky-500/30"
+                className="w-full min-w-0 font-bold transition-all hover:bg-sky-50 hover:border-sky-500 hover:text-sky-700 active:bg-sky-100 dark:hover:bg-sky-500/20 dark:hover:border-sky-400 dark:hover:text-sky-200 dark:active:bg-sky-500/30"
                 onClick={() => router.push("/dashboard")}
               >
                 <KeyRound className="mr-2 h-4 w-4" /> OTP Login

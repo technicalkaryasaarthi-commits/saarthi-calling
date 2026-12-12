@@ -94,8 +94,8 @@ function LeadFlipShowcase() {
             transition={{ duration: 0.45, ease: [0.22, 0.9, 0.3, 1] }}
             className="preserve-3d rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-5 sm:p-7 shadow-2xl text-left"
           >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0F2C59] to-[#0D9488] dark:from-sky-500 dark:to-teal-500 text-white font-extrabold">
                   {lead.name.split(" ").map((n) => n[0]).join("")}
                 </span>
@@ -108,7 +108,7 @@ function LeadFlipShowcase() {
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{lead.note}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-border pt-4">
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground">
+              <span className="inline-flex min-w-0 items-center gap-1.5 break-words text-sm font-bold text-foreground">
                 <Phone className="h-4 w-4 text-accent dark:text-sky-300" /> {lead.phone}
               </span>
               <span className="text-xs font-semibold text-muted-foreground">Last call {lead.time}</span>

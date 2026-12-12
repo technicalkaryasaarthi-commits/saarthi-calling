@@ -188,20 +188,20 @@ export default function DemoPage() {
   const waLink = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
 
   const inputCls =
-    "w-full rounded-lg border border-input bg-background px-3 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400";
+    "w-full min-w-0 rounded-lg border border-input bg-background px-3 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400";
 
   return (
-    <div className="flex flex-1 flex-col bg-background w-full">
-      <main className="flex-1 px-4 py-10 sm:px-8 lg:px-12 xl:px-16">
+    <div className="flex flex-1 w-full min-w-0 max-w-full flex-col bg-background">
+      <main className="w-full max-w-full min-w-0 flex-1 px-3 py-8 sm:px-6 sm:py-10 lg:px-12 xl:px-16">
         <BackButton className="mb-8" />
-        <div className="w-full">
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between mb-8">
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-wide text-foreground">Live CRM Demo</h1>
+        <div className="w-full min-w-0 max-w-full">
+          <div className="mb-8 flex min-w-0 flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="min-w-0">
+              <h1 className="break-words text-2xl font-extrabold tracking-wide text-foreground sm:text-3xl">Live CRM Demo</h1>
               <p className="text-muted-foreground mt-1">Try the 1-tap dialer and follow-up engine — everything here works.</p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <div className="relative sm:w-64">
+            <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+              <div className="relative w-full min-w-0 sm:w-64">
                 <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <input
                   value={search}
@@ -220,30 +220,30 @@ export default function DemoPage() {
                   </button>
                 )}
               </div>
-              <Button size="sm" className="py-2.5 font-extrabold tracking-wide" onClick={() => { setShowAdd(true); setFormError(""); }}>
+              <Button size="sm" className="w-full shrink-0 py-2.5 font-extrabold tracking-wide sm:w-auto" onClick={() => { setShowAdd(true); setFormError(""); }}>
                 <UserPlus className="mr-2 h-4 w-4" /> Add Lead
               </Button>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 mb-8">
+          <div className="mb-8 grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <KPIStat label="Total Leads" value={<CountUp value={leads.length} />} icon={Phone} />
             <KPIStat label="Calls Today" value={<CountUp value={callsToday} />} icon={Clock} />
             <KPIStat label="Pending Follow-Ups" value={<CountUp value={pendingFollowUps} />} icon={MessageCircle} />
             <KPIStat label="Conversion" value={<CountUp value={conversion} suffix="%" />} icon={TrendingUp} />
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-3">
-            <div className="lg:col-span-2 space-y-3">
-              <div className="rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 shadow-sm">
-                <div className="flex items-center gap-2 mb-3">
+          <div className="grid min-w-0 grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-3">
+            <div className="w-full max-w-full min-w-0 space-y-3 lg:col-span-2">
+              <div className="min-w-0 rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-3 shadow-sm sm:p-4">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
                   <Filter className="h-4 w-4 text-accent dark:text-sky-300" />
-                  <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-foreground">AI Smart Filter · by status</span>
+                  <span className="min-w-0 break-words text-xs font-extrabold uppercase tracking-[0.18em] text-foreground">AI Smart Filter · by status</span>
                   <span className="ml-auto text-xs font-bold text-muted-foreground tabular-nums">
                     {filtered.length} of {leads.length}
                   </span>
                 </div>
-                <div className="flex gap-2 overflow-x-auto pb-1">
+                <div className="flex flex-wrap gap-2 pb-1">
                   {FILTERS.map((s) => (
                     <button
                       key={s}
@@ -272,7 +272,7 @@ export default function DemoPage() {
                 ))}
               </AnimateLeads>
               {filtered.length === 0 && (
-                <div className="rounded-2xl border-2 border-dashed border-slate-300 dark:border-[#2B4C73] bg-muted/30 p-10 text-center">
+                <div className="rounded-2xl border-2 border-dashed border-slate-300 dark:border-[#2B4C73] bg-muted/30 p-6 text-center sm:p-10">
                   <p className="text-sm font-bold text-foreground">No leads match this filter.</p>
                   <p className="mt-1 text-sm text-muted-foreground">Try another status — or add a lead to get started.</p>
                   <Button size="sm" className="mt-4 font-bold" onClick={() => { setShowAdd(true); }}>
@@ -282,7 +282,7 @@ export default function DemoPage() {
               )}
             </div>
 
-            <div className="lg:col-span-1 space-y-6 lg:sticky lg:top-24 self-start w-full">
+            <div className="w-full max-w-full min-w-0 space-y-6 self-start lg:sticky lg:top-24 lg:col-span-1">
               <DialerPanel
                 activeCall={activeCall}
                 seconds={callSeconds}
@@ -304,7 +304,7 @@ export default function DemoPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="add-lead-title"
-            className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-slate-300 dark:border-[#2B4C73] bg-card p-6 shadow-2xl animate-toast-in max-h-[92vh] overflow-y-auto"
+            className="w-full min-w-0 max-w-md rounded-t-3xl sm:rounded-3xl border border-slate-300 dark:border-[#2B4C73] bg-card p-4 shadow-2xl animate-toast-in max-h-[92vh] overflow-y-auto sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-5 flex items-center justify-between">
@@ -329,7 +329,7 @@ export default function DemoPage() {
                 <label htmlFor="lead-phone" className="mb-1.5 block text-sm font-bold text-foreground">Phone number *</label>
                 <input id="lead-phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91 XXXXX XXXXX" inputMode="tel" className={inputCls} />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid min-w-0 grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="lead-city" className="mb-1.5 block text-sm font-bold text-foreground">City</label>
                   <input id="lead-city" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="Delhi" className={inputCls} />
@@ -343,9 +343,9 @@ export default function DemoPage() {
                   </select>
                 </div>
               </div>
-              <div className="flex gap-2 pt-1">
-                <Button type="button" variant="outline" className="flex-1 font-bold" onClick={() => setShowAdd(false)}>Cancel</Button>
-                <Button type="submit" className="flex-1 font-extrabold tracking-wide">Add Lead</Button>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Button type="button" variant="outline" className="min-w-0 flex-1 font-bold" onClick={() => setShowAdd(false)}>Cancel</Button>
+                <Button type="submit" className="min-w-0 flex-1 font-extrabold tracking-wide">Add Lead</Button>
               </div>
             </form>
           </div>
@@ -356,7 +356,7 @@ export default function DemoPage() {
         <div role="status" className="fixed bottom-5 left-1/2 z-[80] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 sm:left-auto sm:right-5 sm:translate-x-0">
           <div className="flex items-center gap-2.5 rounded-2xl border border-teal-300 dark:border-sky-400/40 bg-[#0F2C59] dark:bg-[#102A43] px-4 py-3.5 text-sm font-bold text-white shadow-2xl animate-toast-in">
             <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-300" />
-            <span className="min-w-0">{toast}</span>
+            <span className="min-w-0 break-words">{toast}</span>
           </div>
         </div>
       )}
@@ -370,46 +370,46 @@ function AnimateLeads({ children }: { children: React.ReactNode }) {
 
 function KPIStat({ label, value, icon: Icon }: { label: string; value: React.ReactNode; icon: React.ComponentType<React.SVGProps<SVGSVGElement>> }) {
   return (
-    <div className="rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 sm:p-5 shadow-sm">
+    <div className="min-w-0 rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-3 shadow-sm sm:p-5">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-muted-foreground">{label}</p>
+        <p className="min-w-0 break-words text-[11px] font-extrabold uppercase leading-tight tracking-wider text-muted-foreground [overflow-wrap:anywhere] sm:text-xs">{label}</p>
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300 animate-coin-spin [animation-duration:7s]">
           <Icon className="h-4 w-4" />
         </span>
       </div>
-      <p className="mt-2 text-2xl sm:text-3xl font-black tracking-wide text-foreground">{value}</p>
+      <p className="mt-2 break-words text-2xl font-black tracking-wide text-foreground sm:text-3xl">{value}</p>
     </div>
   );
 }
 
 function LeadCard({ lead, onCall, waLink }: { lead: DemoLead; onCall: () => void; waLink: string }) {
   return (
-    <article className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-3.5 shadow-sm hover:border-[#0D9488]/70 dark:hover:border-sky-400/70 hover:shadow-md transition-all">
-      <div className="flex min-w-0 items-center gap-3">
+    <article className="group flex w-full max-w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2.5 rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-3 shadow-sm hover:border-[#0D9488]/70 dark:hover:border-sky-400/70 hover:shadow-md transition-all sm:p-3.5">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0F2C59] to-[#0D9488] dark:from-sky-500 dark:to-teal-500 text-white text-xs font-extrabold">
           {lead.name.split(" ").map((n) => n[0]).join("")}
         </span>
         <span className="min-w-0">
-          <span className="block truncate text-sm font-extrabold tracking-wide text-foreground">{lead.name}</span>
-          <span className="block truncate text-xs text-muted-foreground">
+          <span title={lead.name} className="block truncate text-sm font-extrabold tracking-wide text-foreground">{lead.name}</span>
+          <span title={`${lead.phone} · ${lead.city} · ${lead.id}`} className="block truncate text-xs text-muted-foreground">
             {lead.phone} · {lead.city} · {lead.id}
           </span>
         </span>
       </div>
-      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <span className={`hidden min-[420px]:inline-block rounded-full px-2.5 py-1 text-[11px] font-extrabold tracking-wide ${statusColors[lead.status] ?? statusColors.new}`}>
+      <div className="flex w-full min-w-0 flex-wrap items-center gap-1.5 min-[480px]:w-auto sm:gap-2">
+        <span className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-extrabold tracking-wide ${statusColors[lead.status] ?? statusColors.new}`}>
           {statusLabels[lead.status] ?? lead.status}
         </span>
         <button
           onClick={onCall}
           aria-label={`Place call to ${lead.name}`}
           title={`Place call · ${lead.phone}`}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#0D9488] to-[#0F766E] px-2.5 sm:px-3 text-xs font-extrabold text-white shadow hover:scale-[1.03] active:scale-95 transition-transform"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#0D9488] to-[#0F766E] px-3 text-xs font-extrabold text-white shadow hover:scale-[1.03] active:scale-95 transition-transform"
         >
-          <Phone className="h-4 w-4" />
-          <span className="hidden sm:inline">Place Call</span>
+          <Phone className="h-4 w-4 shrink-0" />
+          <span>Place Call</span>
         </button>
-        <a href={waLink} target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label={`WhatsApp ${lead.name}`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-[#2B4C73] text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-300 hover:border-emerald-400 transition-colors">
+        <a href={waLink} target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label={`WhatsApp ${lead.name}`} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300 dark:border-[#2B4C73] text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-300 hover:border-emerald-400 transition-colors">
           <MessageCircle className="h-4 w-4" />
         </a>
       </div>
@@ -438,7 +438,7 @@ function DialerPanel({
 }) {
   if (activeCall) {
     return (
-      <div className="relative overflow-hidden rounded-3xl border-2 border-[#0D9488] dark:border-sky-400 bg-card p-6 shadow-2xl animate-page-flip" style={{ transformOrigin: "top center" }}>
+      <div className="relative overflow-hidden rounded-3xl border-2 border-[#0D9488] dark:border-sky-400 bg-card p-4 shadow-2xl animate-page-flip sm:p-6" style={{ transformOrigin: "top center" }}>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-teal-500/10 to-transparent dark:from-sky-400/10" />
         <div className="relative">
           <h2 className="text-lg font-extrabold tracking-wide text-foreground flex items-center gap-2">
@@ -449,24 +449,24 @@ function DialerPanel({
             Call in Progress
           </h2>
           <div className="mt-5 space-y-3 text-sm">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <span className="text-muted-foreground font-semibold">Contact</span>
-              <span className="font-extrabold text-foreground">{activeCall.name}</span>
+              <span className="min-w-0 break-words text-right font-extrabold text-foreground">{activeCall.name}</span>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <span className="text-muted-foreground font-semibold">Number</span>
-              <span className="font-mono font-bold text-foreground">{activeCall.phone}</span>
+              <span className="min-w-0 break-all text-right font-mono font-bold text-foreground">{activeCall.phone}</span>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <span className="text-muted-foreground font-semibold">Duration</span>
-              <span className="text-3xl font-mono font-black tabular-nums text-primary dark:text-sky-300">{formatTime(seconds)}</span>
+              <span className="shrink-0 text-3xl font-mono font-black tabular-nums text-primary dark:text-sky-300">{formatTime(seconds)}</span>
             </div>
           </div>
 
           <p className="mt-6 mb-2 text-xs font-extrabold uppercase tracking-wider text-muted-foreground">Tag the outcome</p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid min-w-0 grid-cols-2 gap-2">
             {["Interested", "Site Visit", "Call Back", "Not Reachable"].map((d) => (
-              <Button key={d} size="sm" variant="outline" onClick={() => onEnd(d)} className="w-full font-bold">
+              <Button key={d} size="sm" variant="outline" onClick={() => onEnd(d)} className="w-full min-w-0 break-words font-bold">
                 {d}
               </Button>
             ))}
@@ -481,8 +481,8 @@ function DialerPanel({
               <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-muted-foreground">Recent calls</p>
               <div className="space-y-1.5">
                 {callLog.map((entry, i) => (
-                  <p key={i} className="truncate text-xs text-muted-foreground flex items-center gap-1.5">
-                    <PhoneCall className="h-3.5 w-3.5 shrink-0 text-accent dark:text-sky-300" /> {entry}
+                  <p key={i} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <PhoneCall className="h-3.5 w-3.5 shrink-0 text-accent dark:text-sky-300" /> <span className="min-w-0 truncate">{entry}</span>
                   </p>
                 ))}
               </div>
@@ -498,7 +498,7 @@ function DialerPanel({
   }
 
   return (
-    <div className="rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-6 shadow-lg">
+    <div className="min-w-0 rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 shadow-lg sm:p-6">
       <h2 className="text-lg font-extrabold tracking-wide text-foreground mb-1">Quick Dialer</h2>
       <p className="text-xs text-muted-foreground mb-4">Type any number — or tap Place Call on a lead.</p>
       <div className="space-y-3">
@@ -511,10 +511,10 @@ function DialerPanel({
             onKeyDown={(e) => e.key === "Enter" && onPlaceCall()}
             placeholder="+91 XXXXX XXXXX"
             inputMode="tel"
-            className="w-full rounded-xl border border-input bg-background py-3 pl-9 pr-3 text-lg font-mono text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400"
+            className="w-full min-w-0 rounded-xl border border-input bg-background py-3 pl-9 pr-3 text-lg font-mono text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400"
           />
         </label>
-        <Button className="w-full py-3 font-extrabold tracking-wide" onClick={onPlaceCall}>
+        <Button className="w-full min-w-0 py-3 font-extrabold tracking-wide" onClick={onPlaceCall}>
           <PhoneCall className="mr-2 h-4 w-4" /> Place Call
         </Button>
       </div>
@@ -523,8 +523,8 @@ function DialerPanel({
           <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-muted-foreground">Recent calls</p>
           <div className="space-y-1.5">
             {callLog.map((entry, i) => (
-              <p key={i} className="truncate text-xs text-muted-foreground flex items-center gap-1.5">
-                <PhoneCall className="h-3.5 w-3.5 shrink-0 text-accent dark:text-sky-300" /> {entry}
+              <p key={i} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <PhoneCall className="h-3.5 w-3.5 shrink-0 text-accent dark:text-sky-300" /> <span className="min-w-0 truncate">{entry}</span>
               </p>
             ))}
           </div>

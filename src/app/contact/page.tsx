@@ -14,9 +14,9 @@ export default function Contact() {
     "w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400";
 
   return (
-    <div className="flex flex-1 flex-col bg-background w-full">
-      <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
-        <div className="w-full">
+    <div className="flex flex-1 w-full min-w-0 max-w-full flex-col bg-background">
+      <main className="w-full max-w-full min-w-0 flex-1 px-3 py-12 sm:px-6 sm:py-16 lg:px-12 xl:px-16">
+        <div className="w-full min-w-0 max-w-full">
           <BackButton className="mb-8" />
           <div className="text-center mb-12">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">Get in Touch</h1>
@@ -25,8 +25,8 @@ export default function Contact() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-            <div className="rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card/90 backdrop-blur p-6 sm:p-8 shadow-lg">
+          <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+            <div className="rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card/90 backdrop-blur p-4 shadow-lg sm:p-8">
               <h2 className="text-lg font-extrabold tracking-wide text-foreground mb-6">Contact Details</h2>
               <div className="space-y-4">
                 <ContactInfo icon={<Mail className="h-5 w-5" />} label="Email" value={SUPPORT_EMAIL} href={`mailto:${SUPPORT_EMAIL}`} />
@@ -43,7 +43,7 @@ export default function Contact() {
             </div>
 
             <form
-              className="space-y-4 rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card/90 backdrop-blur p-6 sm:p-8 shadow-lg"
+              className="space-y-4 rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card/90 backdrop-blur p-4 shadow-lg sm:p-8"
               onSubmit={(e) => {
                 e.preventDefault();
                 setSubmitted(true);
@@ -100,7 +100,7 @@ function ContactInfo({ icon, label, value, href }: { icon: React.ReactNode; labe
       </span>
       <span className="min-w-0">
         <span className="block text-[11px] font-extrabold text-muted-foreground uppercase tracking-wider">{label}</span>
-        <span className="block truncate text-sm font-bold text-foreground">{value}</span>
+        <span className="block min-w-0 break-all text-sm font-bold text-foreground">{value}</span>
       </span>
     </>
   );

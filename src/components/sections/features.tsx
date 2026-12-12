@@ -52,7 +52,7 @@ const nodePositions = [
 
 export function Features() {
   return (
-    <section className="bg-muted/40 dark:bg-[#0B192C]">
+    <section className="w-full min-w-0 max-w-full overflow-x-clip bg-muted/40 dark:bg-[#0B192C]">
       <div className="w-full px-4 py-20 sm:px-8 md:py-28 lg:px-12 xl:px-16">
         <div className="text-center mb-14">
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">Everything a telecaller needs</h2>
@@ -76,7 +76,7 @@ export function Features() {
         </div>
 
         {/* Mobile / tablet: simple 2×2 grid */}
-        <div className="mt-10 grid grid-cols-2 gap-4 md:hidden">
+        <div className="mt-10 grid min-w-0 grid-cols-2 gap-3 sm:gap-4 md:hidden">
           {workflow.map((s) => (
             <WorkflowCard key={s.n} step={s} />
           ))}
@@ -102,7 +102,7 @@ export function Features() {
                   </span>
                   <span className="text-[11px] font-extrabold tracking-widest text-[#0D9488] dark:text-sky-300">STEP {s.n}</span>
                 </div>
-                <h3 className="mt-2 font-extrabold tracking-wide text-foreground leading-tight">{s.title}</h3>
+                <h3 className="mt-2 min-w-0 break-words font-extrabold leading-tight tracking-wide text-foreground">{s.title}</h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.desc}</p>
               </div>
             </div>
@@ -120,9 +120,9 @@ export function Features() {
 function WorkflowCard({ step }: { step: (typeof workflow)[number] }) {
   const Icon = step.icon;
   return (
-    <div className="rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 shadow-sm">
+    <div className="min-w-0 rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-3.5 shadow-sm sm:p-4">
       <span className="text-[11px] font-extrabold tracking-widest text-[#0D9488] dark:text-sky-300">STEP {step.n}</span>
-      <div className="mt-2 flex items-center gap-2">
+      <div className="mt-2 flex min-w-0 flex-wrap items-center gap-2">
         <Icon className="h-5 w-5 text-teal-700 dark:text-sky-300" />
         <h3 className="font-extrabold tracking-wide text-foreground leading-tight">{step.title}</h3>
       </div>
@@ -133,11 +133,11 @@ function WorkflowCard({ step }: { step: (typeof workflow)[number] }) {
 
 function FeatureCard({ icon: Icon, title, desc }: { icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; title: string; desc: string }) {
   return (
-    <div className="group relative rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-6 shadow-sm hover:border-[#0D9488]/60 dark:hover:border-sky-400/60 hover:-translate-y-1 hover:shadow-xl transition-all">
+    <div className="group relative min-w-0 rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-5 shadow-sm sm:p-6 hover:border-[#0D9488]/60 dark:hover:border-sky-400/60 hover:-translate-y-1 hover:shadow-xl transition-all">
       <div className="w-11 h-11 rounded-xl bg-teal-600/10 dark:bg-sky-400/15 flex items-center justify-center text-teal-700 dark:text-sky-300 group-hover:bg-[#0D9488] group-hover:text-white group-hover:animate-coin-spin [animation-duration:1.4s] transition-colors mb-4">
         <Icon className="h-5 w-5" />
       </div>
-      <h3 className="text-lg font-extrabold tracking-wide text-foreground mb-2">{title}</h3>
+      <h3 className="mb-2 break-words text-lg font-extrabold tracking-wide text-foreground">{title}</h3>
       <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
     </div>
   );

@@ -89,7 +89,7 @@ export default function ForgotPasswordPage() {
   ];
 
   return (
-    <div className="relative flex flex-1 items-center justify-center bg-background px-4 py-10 w-full overflow-hidden">
+    <div className="relative flex flex-1 w-full min-w-0 max-w-full items-center justify-center overflow-hidden bg-background px-3 py-10 sm:px-4">
       <Link
         href="/login"
         className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 text-sm font-bold tracking-wide text-[#0F2C59] dark:text-sky-100 hover:text-[#0D9488] dark:hover:text-sky-300 px-3 py-2 rounded-lg border border-slate-300 dark:border-[#2B4C73] bg-white/80 dark:bg-[#102A43]/80 backdrop-blur transition-colors"
@@ -97,13 +97,13 @@ export default function ForgotPasswordPage() {
         <ArrowLeft className="h-4 w-4" /> Back to Login Page
       </Link>
 
-      <div className="w-full max-w-md">
+      <div className="w-full min-w-0 max-w-md">
         <div className="flex flex-col items-center mb-8">
           <LogoBadge size={52} className="mb-4" />
           <BrandName align="center" className="[&_span:first-child]:text-2xl" />
         </div>
 
-        <div className="rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card/95 backdrop-blur p-6 sm:p-8 shadow-2xl shadow-sky-900/5 dark:shadow-black/30">
+        <div className="rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card/95 backdrop-blur p-4 shadow-2xl sm:p-8 shadow-sky-900/5 dark:shadow-black/30">
           <h1 className="text-xl font-extrabold tracking-wide text-foreground flex items-center gap-2">
             <KeyRound className="h-5 w-5 text-accent dark:text-sky-300" /> Forgot password?
           </h1>
@@ -190,7 +190,7 @@ export default function ForgotPasswordPage() {
                       inputMode="numeric"
                       autoComplete={i === 0 ? "one-time-code" : "off"}
                       aria-label={`Digit ${i + 1}`}
-                      className="h-12 w-11 sm:w-12 text-center text-xl font-extrabold rounded-xl border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400"
+                      className="h-12 min-w-0 flex-1 rounded-xl border border-input bg-background text-center text-xl font-extrabold text-foreground focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400 sm:flex-none sm:w-12"
                     />
                   ))}
                 </div>

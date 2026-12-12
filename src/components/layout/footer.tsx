@@ -55,8 +55,8 @@ export function Footer() {
   return (
     <footer className="border-t border-slate-300/80 bg-white text-slate-700 dark:border-[#2B4C73] dark:bg-[#0B192C] dark:text-slate-300">
       <div className="w-full px-4 py-10 sm:px-8 md:py-14 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-          <div className="col-span-2 space-y-5 md:col-span-1">
+        <div className="grid min-w-0 grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4">
+          <div className="col-span-2 min-w-0 space-y-5 md:col-span-1">
             <div className="flex items-center gap-3">
               <LogoBadge size={42} />
               <BrandName />
@@ -82,7 +82,7 @@ export function Footer() {
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] dark:text-white mb-2">Product</h3>
+            <h3 className="mb-2 break-words text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] dark:text-white">Product</h3>
             {footerLinks.Product.map((link) => (
               <Link
                 key={link.href}
@@ -95,7 +95,7 @@ export function Footer() {
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] dark:text-white mb-2">Company &amp; Policies</h3>
+            <h3 className="mb-2 break-words text-xs font-extrabold uppercase tracking-wider text-[#0F2C59] dark:text-white">Company &amp; Policies</h3>
             {footerLinks.Company.map((link) => (
               <Link
                 key={link.href}
@@ -107,7 +107,7 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="col-span-2 space-y-4 md:col-span-1">
+          <div className="col-span-2 min-w-0 space-y-4 md:col-span-1">
             <div className="flex items-center gap-3">
               <Phone className="h-5 w-5 text-[#0D9488] dark:text-sky-300 shrink-0" />
               <div>
@@ -143,7 +143,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-slate-300/80 dark:border-[#2B4C73] pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-center">
-          <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <p className="min-w-0 break-words text-sm font-semibold text-slate-600 dark:text-slate-300">
             © 2026 Saarthi Calling • Powered by{" "}
             <a href={KARYA_SAARTHI_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0D9488] dark:text-sky-300 hover:underline">
               Karya Saarthi
