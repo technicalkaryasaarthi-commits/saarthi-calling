@@ -37,10 +37,10 @@ const FEATURES = [
 
 export default function FeaturesPage() {
   return (
-    <div className="flex flex-1 flex-col bg-background w-full">
-      <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
+    <div className="flex flex-1 w-full min-w-0 max-w-full flex-col bg-background">
+      <main className="w-full max-w-full min-w-0 flex-1 px-3 py-12 sm:px-6 sm:py-16 lg:px-12 xl:px-16">
         <BackButton className="mb-8" />
-        <div className="w-full">
+        <div className="w-full min-w-0 max-w-full">
           <div className="text-center mb-12">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">Features</h1>
             <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -48,16 +48,16 @@ export default function FeaturesPage() {
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+          <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {FEATURES.map((f) => (
               <article
                 key={f.title}
-                className="group rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-6 shadow-sm hover:-translate-y-1 hover:shadow-xl hover:border-[#0D9488]/60 dark:hover:border-sky-400/60 transition-all"
+                className="group min-w-0 rounded-2xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-5 shadow-sm sm:p-6 hover:-translate-y-1 hover:shadow-xl hover:border-[#0D9488]/60 dark:hover:border-sky-400/60 transition-all"
               >
                 <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600/10 dark:bg-sky-400/15 text-teal-700 dark:text-sky-300 group-hover:bg-[#0D9488] group-hover:text-white group-hover:animate-coin-spin [animation-duration:1.4s] transition-colors">
                   <f.icon className="h-5 w-5" />
                 </span>
-                <h2 className="text-lg font-extrabold tracking-wide text-foreground">{f.title}</h2>
+                <h2 className="break-words text-lg font-extrabold tracking-wide text-foreground">{f.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
               </article>
             ))}
@@ -66,7 +66,7 @@ export default function FeaturesPage() {
           <div className="mt-12 text-center">
             <Link
               href="/demo"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-7 py-3.5 font-extrabold tracking-wide text-white shadow-lg hover:scale-[1.02] transition-transform"
+              className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-3.5 text-center font-extrabold tracking-wide text-white shadow-lg hover:scale-[1.02] transition-transform sm:px-7"
             >
               See it in the Live CRM Demo <ArrowRight className="h-5 w-5" />
             </Link>

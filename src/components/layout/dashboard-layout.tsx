@@ -18,15 +18,15 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const [mobileSidebar, setMobileSidebar] = React.useState(false);
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
+    <div className="flex h-screen w-full max-w-full min-w-0 bg-background overflow-hidden">
       {mobileSidebar && (
         <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setMobileSidebar(false)} />
       )}
       <DashboardSidebar />
 
-      <div className={cn("flex-1 flex flex-col overflow-hidden relative z-10", mobileSidebar ? "translate-x-64" : "translate-x-0")}>
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/80 backdrop-blur px-6">
-          <div className="flex items-center gap-4">
+      <div className={cn("flex-1 flex min-w-0 flex-col overflow-hidden relative z-10", mobileSidebar ? "translate-x-64" : "translate-x-0")}>
+        <header className="sticky top-0 z-30 flex h-16 min-w-0 items-center justify-between gap-2 border-b border-border bg-background/80 px-3 backdrop-blur sm:px-6">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
             <button
               onClick={() => setMobileSidebar((p) => !p)}
               className="lg:hidden p-2 text-muted-foreground hover:bg-accent rounded-md"
@@ -39,14 +39,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               <BrandName className="hidden sm:block" />
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:flex items-center">
-              <div className="relative">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className="hidden min-w-0 flex-1 items-center justify-end sm:flex">
+              <div className="relative w-full max-w-56 min-w-0">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
                   placeholder="Search leads, clients..."
-                  className="pl-9 pr-3 py-1.5 text-sm rounded-lg border border-input bg-background focus:outline-none focus:ring-1 focus:ring-accent w-56"
+                  className="w-full min-w-0 pl-9 pr-3 py-1.5 text-sm rounded-lg border border-input bg-background focus:outline-none focus:ring-1 focus:ring-accent"
                 />
               </div>
             </div>
@@ -60,7 +60,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-6 lg:p-8">
+        <main className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden p-4 pb-24 sm:p-6 lg:p-8 lg:pb-8">
           {children}
         </main>
       </div>
@@ -78,7 +78,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center gap-1 px-2 py-1.5 text-xs rounded-md transition-colors",
+                "flex min-w-0 flex-1 flex-col items-center gap-1 px-1 py-1.5 text-xs rounded-md transition-colors",
                 item.active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-accent",
               )}
             >

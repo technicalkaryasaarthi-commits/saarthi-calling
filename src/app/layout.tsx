@@ -1,7 +1,13 @@
 // Updated and synced
 // Synced and updated
 // Finalized
-import type { Metadata } from "next";
+// Global responsiveness pass (all devices, 320px-1920px+): explicit
+// device-width viewport, html/body horizontal-overflow guard in
+// globals.css, and min-w-0 / flex-wrap / break-words fixes across the
+// navbar, hero, /demo Live CRM page, pricing, modals, dialer and footer
+// so nothing clips, overlaps or scrolls sideways on mobile, tablet,
+// iPhone/iPad, MacBook, laptop or desktop.
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
@@ -55,6 +61,15 @@ export const metadata: Metadata = {
     images: ["/saarthi-calling-logo.png"],
   },
   robots: { index: true, follow: true },
+};
+
+/* Explicit viewport so every device (320px Android/iPhone up to
+   1920px+ desktop) lays out at its true CSS width with pinch-zoom
+   still allowed for accessibility. */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 /* Runs before first paint so the saved theme applies with no flash

@@ -49,9 +49,9 @@ export default function HowItWorks() {
   const Icon = step.icon;
 
   return (
-    <div className="flex flex-1 flex-col bg-background w-full">
-      <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
-        <div className="w-full">
+    <div className="flex flex-1 w-full min-w-0 max-w-full flex-col bg-background">
+      <main className="w-full max-w-full min-w-0 flex-1 px-3 py-10 sm:px-6 sm:py-16 lg:px-12 xl:px-16">
+        <div className="w-full min-w-0 max-w-full">
           <BackButton className="mb-8" />
           <div className="text-center mb-10 sm:mb-14">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">How It Works</h1>
@@ -88,7 +88,7 @@ export default function HowItWorks() {
                 animate={{ rotateY: 0, opacity: 1 }}
                 exit={{ rotateY: direction > 0 ? -78 : 78, opacity: 0 }}
                 transition={{ duration: 0.5, ease: [0.22, 0.9, 0.3, 1] }}
-                className="preserve-3d relative overflow-hidden rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-6 sm:p-10 shadow-2xl"
+                className="preserve-3d relative overflow-hidden rounded-3xl border border-slate-300/80 dark:border-[#2B4C73] bg-card p-4 shadow-2xl sm:p-10"
                 style={{ transformOrigin: direction > 0 ? "left center" : "right center" }}
               >
                 <span className="pointer-events-none absolute -right-2 top-2 select-none text-[120px] sm:text-[170px] font-black leading-none text-slate-900/5 dark:text-white/5">
@@ -122,7 +122,7 @@ export default function HowItWorks() {
                 style={{ width: `${((index + 1) / STEPS.length) * 100}%` }}
               />
             </div>
-            <div className="mt-5 flex items-center justify-between gap-3">
+            <div className="mt-5 flex min-w-0 flex-wrap items-center justify-between gap-3">
               <button
                 onClick={() => go(-1)}
                 disabled={index === 0}
@@ -138,7 +138,7 @@ export default function HowItWorks() {
                   Try it free <ArrowRight className="h-4 w-4" />
                 </Link>
               ) : (
-                <span className="text-sm font-bold text-muted-foreground tabular-nums">Page {index + 1} / {STEPS.length}</span>
+                <span className="min-w-0 shrink text-center text-sm font-bold text-muted-foreground tabular-nums">Page {index + 1} / {STEPS.length}</span>
               )}
               <button
                 onClick={() => go(1)}

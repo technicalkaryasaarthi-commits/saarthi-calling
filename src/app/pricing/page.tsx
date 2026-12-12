@@ -49,10 +49,10 @@ export default function Pricing() {
   const [billing, setBilling] = React.useState<Billing>("monthly");
 
   return (
-    <div className="flex flex-1 flex-col bg-background w-full">
-      <main className="flex-1 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16">
+    <div className="flex flex-1 w-full min-w-0 max-w-full flex-col bg-background">
+      <main className="w-full max-w-full min-w-0 flex-1 px-3 py-12 sm:px-6 sm:py-16 lg:px-12 xl:px-16">
         <BackButton className="mb-8" />
-        <div className="w-full">
+        <div className="w-full min-w-0 max-w-full">
           <div className="text-center mb-10">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-foreground text-balance">
               Simple, Transparent Pricing
@@ -89,7 +89,7 @@ export default function Pricing() {
             </div>
           </div>
 
-          <div className="perspective-1000 grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
+          <div className="perspective-1000 grid min-w-0 grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
             {PLANS.map((p) => (
               <motion.div
                 key={p.name}
@@ -97,7 +97,7 @@ export default function Pricing() {
                 animate={{ opacity: 1, y: 0 }}
                 whileHover={{ rotateX: -4, rotateY: 5, y: -8, scale: 1.015 }}
                 transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                className={`group preserve-3d relative flex flex-col rounded-3xl border-2 p-7 sm:p-8 ${
+                className={`group preserve-3d relative flex min-w-0 flex-col rounded-3xl border-2 p-5 sm:p-8 ${
                   p.popular
                     ? "border-[#0D9488] dark:border-sky-400 bg-card shadow-[0_24px_60px_-20px_rgba(13,148,136,0.45)] dark:shadow-[0_24px_60px_-20px_rgba(56,189,248,0.4)]"
                     : "border-slate-300/80 dark:border-[#2B4C73] bg-card shadow-sm"
@@ -110,9 +110,9 @@ export default function Pricing() {
                 )}
                 <h2 className="text-lg font-extrabold tracking-wide text-foreground">{p.name}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
-                <div className="mt-5 flex items-end gap-1.5">
-                  <span className="text-4xl sm:text-5xl font-black tracking-wide text-foreground">{billing === "monthly" ? p.monthly : p.annual}</span>
-                  <span className="pb-1.5 text-sm font-bold text-muted-foreground">{p.period}</span>
+                <div className="mt-5 flex min-w-0 flex-wrap items-end gap-1.5">
+                  <span className="min-w-0 break-words text-4xl font-black tracking-wide text-foreground sm:text-5xl">{billing === "monthly" ? p.monthly : p.annual}</span>
+                  <span className="shrink-0 whitespace-nowrap pb-1.5 text-sm font-bold text-muted-foreground">{p.period}</span>
                 </div>
                 {p.name === "Growth" && billing === "annual" && (
                   <p className="mt-1 text-xs font-bold text-[#0D9488] dark:text-sky-300">Billed annually · save ₹2,400/year</p>

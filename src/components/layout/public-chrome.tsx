@@ -14,6 +14,11 @@ import { Footer } from "./footer";
  * + flex-1 page content, and placed after the content on long pages.
  * Dashboard routes keep their own DashboardLayout (sidebar app
  * shell) and are intentionally excluded from the public chrome.
+ *
+ * Responsiveness: the shell is min-w-0 / max-w-full (never
+ * overflow-hidden, which would break sticky children) so no public
+ * route can push horizontal overflow; page-level flex/grid children
+ * shrink with min-w-0 instead of clipping at 320-414px widths.
  */
 export function PublicChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -23,7 +28,7 @@ export function PublicChrome({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
+    <div className="flex min-h-screen w-full min-w-0 max-w-full flex-col bg-background">
       <Navbar />
       {/* Navbar + Footer render on every public route, including Login / Sign In / Start Free */}
       <div className="h-16" />
