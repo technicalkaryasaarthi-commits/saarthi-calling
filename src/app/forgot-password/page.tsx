@@ -15,6 +15,7 @@ export default function ForgotPasswordPage() {
   const [identifier, setIdentifier] = React.useState("");
   const [error, setError] = React.useState("");
   const [otp, setOtp] = React.useState<string[]>(["", "", "", "", "", ""]);
+  const [otpNotice, setOtpNotice] = React.useState("");
   const [resendIn, setResendIn] = React.useState(RESEND_SECONDS);
   const [newPassword, setNewPassword] = React.useState("");
   const [confirmPassword, setConfirmPassword] = React.useState("");
@@ -37,6 +38,7 @@ export default function ForgotPasswordPage() {
       return;
     }
     setError("");
+    setOtpNotice("");
     try {
       const res = await fetch("/api/auth/forgot-password/send", {
         method: "POST",
@@ -48,7 +50,13 @@ export default function ForgotPasswordPage() {
         setError(data.error || "Failed to send verification code.");
         return;
       }
+      if (data.devOtp) {
+        setOtpNotice(`Preview OTP: ${data.devOtp}`);
+      } else if (data.message) {
+        setOtpNotice(data.message);
+      }
       setResendIn(RESEND_SECONDS);
+      setOtp(["", "", "", "", "", ""]);
       setStep(2);
       setTimeout(() => otpRefs.current[0]?.focus(), 60);
     } catch {
@@ -231,8 +239,12 @@ export default function ForgotPasswordPage() {
                 <span className="text-sm font-bold text-foreground">Enter 6-digit code</span>
                 <p className="text-xs text-muted-foreground">
                   Sent to <span className="font-bold text-foreground">{identifier}</span>
-                  {identifier.startsWith("+") || /^\d/.test(identifier) ? "" : ""} · Demo: any 6 digits work.
                 </p>
+                {otpNotice && (
+                  <p className="rounded-lg border border-emerald-300 dark:border-emerald-400/40 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-800 dark:text-emerald-200">
+                    {otpNotice}
+                  </p>
+                )}
                 <div className="flex gap-2 justify-between pt-1">
                   {otp.map((digit, i) => (
                     <input
@@ -256,7 +268,10 @@ export default function ForgotPasswordPage() {
                   <>Resend code in <span className="font-bold text-foreground tabular-nums">{resendIn}s</span></>
                 ) : (
                   <button
-                    onClick={() => { setResendIn(RESEND_SECONDS); setOtp(["", "", "", "", "", ""]); setTimeout(() => otpRefs.current[0]?.focus(), 60); }}
+                    type="button"
+                    onClick={() => {
+                      void toStep2();
+                    }}
                     className="font-bold text-[#0D9488] dark:text-sky-300 hover:underline"
                   >
                     Resend code
@@ -318,7 +333,7 @@ export default function ForgotPasswordPage() {
                 onClick={resetPassword}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] via-[#F97316] to-[#EA580C] text-white font-extrabold tracking-wide py-3 shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all"
               >
-                Reset Password &amp; Sign In <CheckCircle2 className="h-4 w-4" />
+                Reset Password <CheckCircle2 className="h-4 w-4" />
               </button>
             </div>
           )}
